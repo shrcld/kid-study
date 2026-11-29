@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Patterns Test</title>
+<meta name="theme-color" content="#3fa7f5">
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  [hidden] { display: none !important; }
+  body {
+    margin: 0; min-height: 100vh; color: #333;
+    font-family: "Comic Sans MS", "Chalkboard SE", "Segoe UI", Arial, sans-serif;
+    background: linear-gradient(180deg, #e3f3ff 0%, #fff7d6 100%);
+  }
+  .wrap { max-width: 780px; margin: 0 auto; padding: 16px; }
+  a.home { color: #5a4fcf; font-weight: bold; text-decoration: none; font-size: 1.1rem; }
+  h1 { font-size: 2.2rem; color: #2a83c8; margin: 8px 0 4px; text-align: center; }
+  .sub { text-align: center; color: #5a4fcf; font-size: 1.2rem; margin: 0 0 16px; }
+  .box { background: #fff; border-radius: 24px; padding: 20px; box-shadow: 0 6px 0 rgba(0,0,0,.08); margin-bottom: 16px; }
+  h2 { margin: 0 0 12px; font-size: 1.5rem; color: #2a83c8; }
+  .steps { display: grid; gap: 10px; }
+  .step { display: grid; grid-template-columns: 52px 1fr; gap: 10px; align-items: center; background: #f2f9ff; border-radius: 18px; padding: 10px 12px; font-size: 1.15rem; line-height: 1.4; }
+  .step .n { width: 46px; height: 46px; border-radius: 50%; background: #3fa7f5; color: #fff; font-size: 1.5rem; font-weight: bold; display: grid; place-items: center; }
+  .ex { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; font-size: 1.6rem; margin-top: 4px; }
+  .core { border: 3px dashed #ff9f1c; border-radius: 12px; padding: 0 4px; display: inline-flex; gap: 2px; }
+  .bigbtn { display: block; width: 100%; font: inherit; font-size: 1.5rem; font-weight: bold; color: #fff; background: #ff6b8b;
+    border: 0; border-radius: 20px; padding: 16px; margin-top: 16px; cursor: pointer; box-shadow: 0 6px 0 #d94f6f; }
+  .bigbtn:active { transform: translateY(4px); box-shadow: 0 2px 0 #d94f6f; }
+  .bigbtn.blue { background: #3fa7f5; box-shadow: 0 6px 0 #2a83c8; }
+
+  .top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 1.1rem; font-weight: bold; color: #666; }
+  .stars { color: #f5b400; font-size: 1.3rem; }
+  .bar { height: 12px; background: #e3edf5; border-radius: 10px; overflow: hidden; margin: 10px 0 14px; }
+  .bar i { display: block; height: 100%; width: 0; background: #2fbf71; border-radius: 10px; transition: width .3s; }
+  .part { display: inline-block; background: #dff0ff; color: #1f6aa8; border-radius: 12px; padding: 4px 12px; font-size: 1rem; font-weight: bold; }
+  .ask { font-size: 1.5rem; text-align: center; margin: 12px 0 10px; line-height: 1.4; }
+  .row { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px; margin: 8px 0 18px; min-height: 64px; }
+  .it { font-size: 2.6rem; line-height: 1; display: inline-flex; align-items: center; justify-content: center; min-width: 52px; min-height: 52px; }
+  .it svg { width: 50px; height: 50px; display: block; }
+  .q { width: 58px; height: 58px; border: 4px dashed #5a4fcf; border-radius: 14px; color: #5a4fcf; font-size: 2rem; font-weight: bold; display: inline-grid; place-items: center; }
+  .grp { display: inline-flex; flex-wrap: wrap; justify-content: center; align-content: center; gap: 2px; max-width: 130px; background: #f6f8fb; border-radius: 14px; padding: 6px; font-size: 1.5rem; line-height: 1.1; min-height: 56px; }
+  .num { font-size: 2rem; font-weight: bold; color: #333; min-width: 52px; height: 58px; display: inline-grid; place-items: center; background: #f6f8fb; border-radius: 14px; padding: 0 8px; font-variant-numeric: tabular-nums; }
+  .num.blank { border: 4px dashed #c9c2f2; color: #b4abe8; background: #fff; }
+  .num.cur { border-color: #5a4fcf; color: #5a4fcf; background: #f4f2ff; }
+  .num.done { border: 4px solid #2fbf71; color: #1d8f52; background: #e8f8ee; }
+  .opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 12px; }
+  .opt { font: inherit; font-size: 1.6rem; font-weight: bold; padding: 14px 8px; border-radius: 20px; border: 3px solid #dfe6ee;
+    background: #fff; color: #333; cursor: pointer; box-shadow: 0 5px 0 #dfe6ee; min-height: 84px; display: flex; align-items: center; justify-content: center; gap: 4px; flex-wrap: wrap; }
+  .opt .grp { background: transparent; }
+  .opt:active { transform: translateY(3px); box-shadow: 0 2px 0 #dfe6ee; }
+  .opt.right { background: #e8f8ee; border-color: #2fbf71; box-shadow: 0 5px 0 #23985a; }
+  .opt.wrong { background: #ffe9e9; border-color: #f07a7a; box-shadow: none; opacity: .6; animation: wob .3s; }
+  .opt:disabled { cursor: default; }
+  .pad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; max-width: 420px; margin: 0 auto; }
+  .key { font: inherit; font-size: 1.7rem; font-weight: bold; height: 62px; border-radius: 16px; border: 3px solid #dfe6ee; background: #fff; color: #333; cursor: pointer; box-shadow: 0 4px 0 #dfe6ee; }
+  .key:active { transform: translateY(3px); box-shadow: 0 1px 0 #dfe6ee; }
+  .key.go { background: #2fbf71; border-color: #2fbf71; color: #fff; box-shadow: 0 4px 0 #23985a; }
+  .key.del { color: #d33; }
+  @keyframes wob { 25% { transform: translateX(-6px) } 75% { transform: translateX(6px) } }
+  @media (prefers-reduced-motion: reduce) { .opt.wrong { animation: none } .bar i { transition: none } }
+  .fb { min-height: 3em; text-align: center; font-size: 1.25rem; margin-top: 14px; line-height: 1.45; }
+  .fb.ok { color: #1d8f52; font-weight: bold; }
+  .fb.no { color: #c33; }
+  .hint { display: inline-block; background: #fff7d6; color: #7a5a00; border-radius: 14px; padding: 6px 12px; margin-top: 6px; font-weight: bold; }
+  button:focus-visible { outline: 4px solid #5a4fcf; outline-offset: 3px; }
+
+  .score { text-align: center; font-size: 3rem; font-weight: bold; color: #2a83c8; margin: 6px 0; }
+  .msg { text-align: center; font-size: 1.3rem; margin: 0 0 12px; }
+  .secs { display: grid; gap: 8px; margin-top: 8px; }
+  .sec { display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: center; background: #f6f8fb; border-radius: 14px; padding: 10px 14px; font-size: 1.15rem; }
+  .sec b { font-variant-numeric: tabular-nums; }
+  .sec.weak { background: #ffecec; } .sec.good { background: #e8f8ee; }
+  @media (max-width: 480px) {
+    .it { font-size: 2rem; min-width: 40px; min-height: 40px; } .it svg { width: 38px; height: 38px; }
+    .q { width: 46px; height: 46px; } .num { font-size: 1.5rem; min-width: 42px; height: 48px; }
+    .ask { font-size: 1.25rem; } .opt { font-size: 1.3rem; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="home" href="index.html">← My Study Corner</a>
+  <h1>Patterns</h1>
+  <p class="sub">Chapter 7 · Practice test</p>
+
+  <section class="box" id="learn">
+    <h2>🔍 Be a pattern detective</h2>
+    <div class="steps">
+      <div class="step"><span class="n">1</span><div><b>Say it aloud.</b> Duck, flower, duck, flower…
+        <div class="ex">🦆🌼🦆🌼🦆🌼</div></div></div>
+      <div class="step"><span class="n">2</span><div><b>Find the part that repeats</b> and clap it. 👏
+        <div class="ex"><span class="core">🐝🐌🐌</span><span class="core">🐝🐌🐌</span><span class="q" style="width:40px;height:40px;font-size:1.3rem">?</span></div></div></div>
+      <div class="step"><span class="n">3</span><div><b>Growing or shrinking?</b> Count each group. One more each time is <b>increasing</b>. One less each time is <b>decreasing</b>.</div></div>
+      <div class="step"><span class="n">4</span><div><b>Numbers: find the jump.</b> 2 → 4 → 6 → 8 is <b>+2</b> each time. 19 → 16 → 13 is <b>−3</b> each time.</div></div>
+    </div>
+    <button class="bigbtn" id="go" type="button">Start the test ▶</button>
+  </section>
+
+  <section class="box" id="quiz" hidden>
+    <div class="top"><span id="qno"></span><span class="stars">⭐ <span id="starN">0</span></span></div>
+    <div class="bar"><i id="prog"></i></div>
+    <span class="part" id="part"></span>
+    <div class="ask" id="ask"></div>
+    <div class="row" id="row"></div>
+    <div id="answer"></div>
+    <div class="fb" id="fb" aria-live="polite"></div>
+  </section>
+
+  <section class="box" id="result" hidden>
+    <h2>🏆 Your score</h2>
+    <div class="score" id="score"></div>
+    <p class="msg" id="msg"></p>
+    <div class="secs" id="secs"></div>
+    <button class="bigbtn blue" id="fix" type="button">Practise my mistakes again 🔁</button>
+    <button class="bigbtn" id="again" type="button">Take a new test (new questions)</button>
+  </section>
+</div>
+
+<script>
+// ---------- shapes drawn as small SVGs ----------
+const COL = { b:"#8db7e8", p:"#b56a8c", o:"#f4a35c", v:"#6f6fc4", g:"#3e9b4f", y:"#f2c230", r:"#a8322b", k:"#f19ac0", s:"#8fa0b3" };
+function shape(tok) {
+  const [s, c] = tok.split("-"); const f = COL[c] || "#999";
+  const st = `fill="${f}" stroke="rgba(0,0,0,.25)" stroke-width="2"`;
+  const d = {
+    sq:   `<rect x="7" y="7" width="36" height="36" ${st}/>`,
+    rect: `<rect x="3" y="12" width="44" height="26" ${st}/>`,
+    tri:  `<polygon points="25,5 46,44 4,44" ${st}/>`,
+    circ: `<circle cx="25" cy="25" r="20" ${st}/>`,
+    oval: `<ellipse cx="25" cy="25" rx="22" ry="13" ${st}/>`,
+    dia:  `<polygon points="25,3 47,25 25,47 3,25" ${st}/>`,
+    star: `<polygon points="25,4 31,18 46,19 34,29 38,44 25,36 12,44 16,29 4,19 19,18" ${st}/>`,
+    cyl:  `<rect x="13" y="8" width="24" height="34" rx="4" ${st}/><ellipse cx="25" cy="10" rx="12" ry="4" fill="#fff" stroke="rgba(0,0,0,.3)" stroke-width="2"/>`,
+    cube: `<polygon points="10,16 30,16 30,44 10,44" ${st}/><polygon points="10,16 20,6 40,6 30,16" ${st} opacity=".8"/><polygon points="30,16 40,6 40,34 30,44" ${st} opacity=".65"/>`,
+    cross:`<circle cx="25" cy="25" r="20" ${st}/><path d="M25 7v36M7 25h36" stroke="#555" stroke-width="2.5"/>`,
+    hour: `<polygon points="8,5 42,5 25,25" ${st}/><polygon points="25,25 42,45 8,45" ${st}/>`,
+  }[s];
+  return `<svg viewBox="0 0 50 50" aria-hidden="true">${d}</svg>`;
+}
+const item = t => `<span class="it">${t.includes("-") ? shape(t) : t}</span>`;
+const group = (e, n) => `<span class="grp">${e.repeat(n)}</span>`;
+
+// ---------- question bank (only from the textbook pages) ----------
+// A: repeating patterns – what comes next?
+const A = [
+  ["📓 ✏️ 📓 ✏️ 📓 ✏️", "📓", ["✏️","📓"], 2],
+  ["🍽️ ☕ 🍽️ ☕", "🍽️", ["🍽️","☕"], 2],
+  ["🌸 🍃 🌸 🍃 🌸 🍃", "🌸", ["🍃","🌸"], 2],
+  ["circ-b sq-g tri-o circ-b sq-g tri-o", "circ-b", ["sq-g","circ-b","tri-o"], 3],
+  ["🙂 ☹️ 🙂 ☹️ 🙂", "☹️", ["🙂","☹️"], 2],
+  ["star-r star-y star-r star-y star-r star-y", "star-r", ["star-y","star-r"], 2],
+  ["rect-b tri-p rect-b tri-p rect-b tri-p", "rect-b", ["tri-p","rect-b"], 2],
+  ["tri-o circ-v circ-v tri-o circ-v circ-v", "tri-o", ["circ-v","tri-o"], 3],
+  ["🦆 🌼 🦆 🌼 🦆 🌼", "🦆", ["🌼","🦆"], 2],
+  ["🐝 🐌 🐌 🐝 🐌 🐌", "🐝", ["🐌","🐝"], 3],
+  ["🧸 🧸 🧁 🧸 🧸 🧁", "🧸", ["🧁","🧸"], 3],
+  ["🍎 🌸 🌸 🍎 🌸 🌸", "🍎", ["🌸","🍎"], 3],
+  ["rect-b oval-o rect-b oval-o rect-b oval-o", "rect-b", ["oval-o","rect-b"], 2],
+  ["dia-b dia-b tri-o dia-b dia-b tri-o", "dia-b", ["tri-o","dia-b"], 3],
+  ["tri-y rect-v rect-v tri-y rect-v rect-v", "tri-y", ["rect-v","tri-y"], 3],
+].map(([seq, a, o, core]) => ({ sec: "A", kind: "next", seq: seq.split(" "), a, opts: o, core }));
+
+// B: increasing and decreasing patterns
+const B = [
+  { e: "🟢", n: [2,3,4,5], a: 6, o: [4,6,7] },
+  { e: "🍃", n: [5,4,3,2], a: 1, o: [1,3,6] },
+  { e: "⭕", n: [4,5,6,7], a: 8, o: [6,8,4] },
+  { e: "🎈", n: [5,4,3,2], a: 1, o: [3,1,6] },
+  { e: "🔺", n: [1,2,3], a: 4, o: [2,4] },
+  { e: "⬜", n: [1,2,3], a: 4, o: [4,5,2] },
+  { e: "🟠", n: [1,2,3,4], a: 5, o: [3,5,1] },
+  { e: "^", n: [6,5,4], a: 3, o: [5,3,7] },
+].map(q => ({ sec: "B", kind: "grow", ...q }));
+const B2 = [
+  { e: "🟢", n: [2,3,4,5,6], a: "Increasing" },
+  { e: "🍃", n: [5,4,3,2,1], a: "Decreasing" },
+  { e: "🎈", n: [5,4,3,2], a: "Decreasing" },
+  { e: "⭕", n: [4,5,6,7], a: "Increasing" },
+].map(q => ({ sec: "B", kind: "updown", ...q }));
+
+// C: does it make a pattern? (Worksheet Q1)
+const C = [
+  ["cross-s hour-o hour-o cross-s hour-o cross-s hour-o", "No"],
+  ["cube-b cyl-k cube-b cyl-k cube-b cyl-k", "Yes"],
+  ["oval-b dia-y dia-y oval-b dia-y dia-y oval-b sq-y dia-y", "No"],
+  ["sq-g sq-g tri-b sq-g sq-g tri-b sq-g sq-g tri-b", "Yes"],
+  ["🙂 ☹️ 🙂 ☹️ 🙂 ☹️", "Yes"],
+].map(([seq, a]) => ({ sec: "C", kind: "yesno", seq: seq.split(" "), a }));
+
+// D: number patterns – fill the blanks (null = blank)
+const D = [
+  [2,4,6,8,10,12,14,null,null, [16,18]],
+  [19,16,13,10,7,null,null, [4,1]],
+  [3,6,9,12,15,null,null,null, [18,21,24]],
+  [6,13,20,27,34,null,null, [41,48]],
+  [25,23,21,19,17,null,null,null, [15,13,11]],
+  [48,44,40,36,32,null,null, [28,24]],
+  [42,37,32,27,22,null,null, [17,12]],
+  [10,20,null,null,50, [30,40]],
+  [42,32,null,null,2, [22,12]],
+  [24,20,null,null,8, [16,12]],
+  [3,5,null,null,11,13, [7,9]],
+  [5,10,15,20,null,null, [25,30]],
+  [4,9,14,19,null,null, [24,29]],
+  [24,20,16,12,null,null, [8,4]],
+  [2,5,8,null,null, [11,14]],
+  [1,3,5,7,null, [9]],
+  [1,4,7,10,null, [13]],
+].map(r => { const a = r.pop(); return { sec: "D", kind: "num", seq: r, a }; });
+
+// E: patterns around us
+const E = [
+  { s: "Patterns can be seen everywhere.", a: "True 🙂", o: ["True 🙂","False ☹️"] },
+  { s: "The next number in the pattern 1, 4, 7, 10 is 14.", a: "False ☹️", o: ["True 🙂","False ☹️"] },
+  { s: "2, 10, 18, 26 is a number pattern.", a: "True 🙂", o: ["True 🙂","False ☹️"] },
+  { s: "40, 30, 20, 10 is a number pattern.", a: "True 🙂", o: ["True 🙂","False ☹️"] },
+  { s: "We should cross the road on the …", a: "Zebra crossing 🦓", o: ["Zebra crossing 🦓","Anywhere 🚗"] },
+  { s: "People must walk on the …", a: "Footpath 🚶", o: ["Middle of the road","Footpath 🚶"] },
+  { s: "Colourful patterns made on Diwali, Onam and Pongal are called …", a: "Rangoli 🌺", o: ["Rangoli 🌺","Kites 🪁"] },
+  { s: "A pattern is …", a: "a repeated design", o: ["a repeated design","a mixed-up design"] },
+  { s: "Your fingerprints make a pattern that is …", a: "only yours", o: ["only yours","the same as everyone's"] },
+  { s: "Patterns can be made with things, colours, shapes and …", a: "numbers 🔢", o: ["numbers 🔢","nothing else"] },
+].map(q => ({ sec: "E", kind: "mcq", ...q }));
+
+const SEC = { A: "Part A · What comes next?", B: "Part B · Growing and shrinking", C: "Part C · Is it a pattern?", D: "Part D · Number patterns", E: "Part E · Patterns around us" };
+
+// ---------- engine ----------
+const $ = id => document.getElementById(id);
+const shuffle = a => { a = a.slice(); for (let k = a.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [a[k], a[j]] = [a[j], a[k]]; } return a; };
+const take = (a, n) => shuffle(a).slice(0, n);
+let qs = [], i = 0, stars = 0, missed = false, blankIdx = 0, typed = "", results = [];
+
+function newTest() {
+  return [...take(A, 8), ...take(B, 4), ...take(B2, 2), ...take(C, 4), ...take(D, 8), ...take(E, 6)];
+}
+function start(list) {
+  qs = list || newTest(); i = 0; stars = 0; results = [];
+  $("learn").hidden = true; $("result").hidden = true; $("quiz").hidden = false;
+  show(); window.scrollTo(0, 0);
+}
+
+function show() {
+  const q = qs[i]; missed = false; blankIdx = 0; typed = "";
+  $("qno").textContent = `Question ${i + 1} of ${qs.length}`;
+  $("starN").textContent = stars;
+  $("prog").style.width = (i / qs.length * 100) + "%";
+  $("part").textContent = SEC[q.sec];
+  $("fb").textContent = ""; $("fb").className = "fb";
+  const row = $("row"), ans = $("answer"); row.innerHTML = ""; ans.innerHTML = "";
+
+  if (q.kind === "next") {
+    $("ask").textContent = "What comes next?";
+    row.innerHTML = q.seq.map(item).join("") + `<span class="q">?</span>`;
+    options(shuffle(q.opts), t => item(t), q.a);
+  } else if (q.kind === "grow") {
+    $("ask").textContent = "Which group comes next?";
+    row.innerHTML = q.n.map(n => group(q.e, n)).join("") + `<span class="q">?</span>`;
+    options(shuffle(q.o), n => group(q.e, n), q.a);
+  } else if (q.kind === "updown") {
+    $("ask").textContent = "Is this an increasing or a decreasing pattern?";
+    row.innerHTML = q.n.map(n => group(q.e, n)).join("");
+    options(["Increasing", "Decreasing"], t => (t === "Increasing" ? "📈 " : "📉 ") + t, q.a);
+  } else if (q.kind === "yesno") {
+    $("ask").textContent = "Does this line make a pattern?";
+    row.innerHTML = q.seq.map(item).join("");
+    options(["Yes", "No"], t => (t === "Yes" ? "✅ " : "❌ ") + t, q.a);
+  } else if (q.kind === "num") {
+    $("ask").textContent = q.a.length > 1 ? `Fill in the ${q.a.length} missing numbers.` : "Fill in the missing number.";
+    renderNums();
+    keypad();
+  } else {
+    $("ask").textContent = q.s;
+    options(q.o, t => t, q.a);
+  }
+}
+
+function options(list, draw, answer) {
+  const box = document.createElement("div"); box.className = "opts";
+  list.forEach(v => {
+    const b = document.createElement("button"); b.type = "button"; b.className = "opt"; b.innerHTML = draw(v);
+    b.onclick = () => {
+      if (v === answer) { b.classList.add("right"); box.querySelectorAll(".opt").forEach(x => x.disabled = true); correct(); }
+      else { b.classList.add("wrong"); b.disabled = true; wrong(); }
+    };
+    box.appendChild(b);
+  });
+  $("answer").appendChild(box);
+}
+
+function renderNums() {
+  const q = qs[i]; let k = 0;
+  $("row").innerHTML = q.seq.map(v => {
+    if (v !== null) return `<span class="num">${v}</span>`;
+    const idx = k++;
+    if (idx < blankIdx) return `<span class="num done">${q.a[idx]}</span>`;
+    if (idx === blankIdx) return `<span class="num blank cur">${typed || "?"}</span>`;
+    return `<span class="num blank">?</span>`;
+  }).join("");
+}
+function keypad() {
+  const pad = document.createElement("div"); pad.className = "pad";
+  ["1","2","3","4","5","6","7","8","9","⌫","0","✓"].forEach(k => {
+    const b = document.createElement("button"); b.type = "button";
+    b.className = "key" + (k === "✓" ? " go" : k === "⌫" ? " del" : ""); b.textContent = k;
+    b.setAttribute("aria-label", k === "⌫" ? "Delete" : k === "✓" ? "Check" : k);
+    b.onclick = () => press(k);
+    pad.appendChild(b);
+  });
+  $("answer").appendChild(pad);
+}
+function press(k) {
+  const q = qs[i]; if (!q || q.kind !== "num" || blankIdx >= q.a.length) return;
+  if (k === "⌫") typed = typed.slice(0, -1);
+  else if (k === "✓") {
+    if (!typed) return;
+    if (+typed === q.a[blankIdx]) {
+      blankIdx++; typed = ""; renderNums();
+      if (blankIdx === q.a.length) correct();
+      else { $("fb").className = "fb ok"; $("fb").textContent = "Yes! Now the next one."; }
+      return;
+    }
+    const got = typed; typed = ""; renderNums(); wrong(got); return;
+  } else if (typed.length < 2) typed += k;
+  renderNums();
+}
+document.addEventListener("keydown", e => {
+  if ($("quiz").hidden || !qs[i] || qs[i].kind !== "num") return;
+  if (/^\d$/.test(e.key)) press(e.key); else if (e.key === "Backspace") press("⌫"); else if (e.key === "Enter") press("✓");
+});
+
+function hint(q) {
+  if (q.kind === "next") {
+    const unit = q.seq.slice(0, q.core);
+    return `The part that repeats is: <span class="core">${unit.map(item).join("")}</span> Say it aloud and keep going!`;
+  }
+  if (q.kind === "grow" || q.kind === "updown") {
+    const up = q.n[1] > q.n[0];
+    return `Count: ${q.n.join(", ")}… It goes ${up ? "<b>up by 1</b> (increasing)" : "<b>down by 1</b> (decreasing)"}.`;
+  }
+  if (q.kind === "yesno") return "Look for the same part repeating again and again with no change.";
+  if (q.kind === "num") {
+    const known = q.seq.filter(v => v !== null);
+    const d = q.seq[1] !== null && q.seq[0] !== null ? q.seq[1] - q.seq[0] : known[1] - known[0];
+    return `Find the jump: ${q.seq[0]} → ${q.seq[1]} is <b>${d > 0 ? "+" + d : "−" + (-d)}</b> each time.`;
+  }
+  return "Think about what you learnt in the chapter.";
+}
+
+function correct() {
+  const q = qs[i]; if (!missed) stars++;
+  results.push({ q, ok: !missed });
+  $("starN").textContent = stars;
+  $("fb").className = "fb ok";
+  $("fb").textContent = missed ? "Yes, now you got it! 👍" : ["Super! ⭐", "Well done! ⭐", "Correct! ⭐", "Great job! ⭐"][Math.floor(Math.random() * 4)];
+  setTimeout(next, missed ? 1600 : 1100);
+}
+function wrong(got) {
+  missed = true;
+  $("fb").className = "fb no";
+  $("fb").innerHTML = (got ? `Not ${got}. ` : "Not that one. ") + "Try again!<br><span class=\"hint\">💡 " + hint(qs[i]) + "</span>";
+}
+function next() { i++; i < qs.length ? show() : finish(); }
+
+function finish() {
+  $("quiz").hidden = true; $("result").hidden = false;
+  const total = results.length, pct = Math.round(stars / total * 100);
+  $("score").textContent = `${stars} / ${total} ⭐`;
+  $("msg").textContent = pct === 100 ? "Perfect! You are a pattern detective! 🕵️" : pct >= 80 ? "Very good! Practise the parts in red once more." : "Good try! Practise your mistakes to get even better.";
+  $("secs").innerHTML = Object.keys(SEC).map(s => {
+    const r = results.filter(x => x.q.sec === s); if (!r.length) return "";
+    const ok = r.filter(x => x.ok).length;
+    return `<div class="sec ${ok === r.length ? "good" : ok / r.length < .7 ? "weak" : ""}"><span>${SEC[s]}</span><b>${ok} / ${r.length}</b></div>`;
+  }).join("");
+  $("fix").hidden = results.every(r => r.ok);
+  window.scrollTo(0, 0);
+}
+
+$("go").onclick = () => start();
+$("again").onclick = () => start();
+$("fix").onclick = () => { const m = results.filter(r => !r.ok).map(r => r.q); start(shuffle(m.concat(m))); };
+</script>
+</body>
+</html>
