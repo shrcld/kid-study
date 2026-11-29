@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<title>Has or Have? – Practice Test</title>
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0; font-family: "Comic Sans MS", "Chalkboard SE", "Segoe UI", Arial, sans-serif;
+    background: linear-gradient(180deg, #fff7d6 0%, #ffe3ec 100%);
+    min-height: 100vh; color: #333;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 16px; }
+  header { text-align: center; }
+  h1 { font-size: 2.2rem; margin: 8px 0; color: #e8505b; }
+  h2 { font-size: 1.6rem; color: #5a4fcf; margin: 6px 0 12px; text-align:center; }
+  .card {
+    background: #fff; border-radius: 24px; padding: 20px; margin: 14px 0;
+    box-shadow: 0 6px 0 rgba(0,0,0,0.08);
+  }
+  .btn {
+    font-family: inherit; font-size: 1.4rem; border: none; border-radius: 18px;
+    padding: 14px 22px; margin: 6px; cursor: pointer; color: #fff;
+    box-shadow: 0 5px 0 rgba(0,0,0,0.18); transition: transform .08s;
+  }
+  .btn:active { transform: translateY(3px); box-shadow: 0 2px 0 rgba(0,0,0,0.18); }
+  .big { font-size: 1.8rem; padding: 18px 40px; }
+  .pink { background: #ff6b8b; } .purple { background: #7b6cf6; }
+  .green { background: #2fbf71; } .orange { background: #ff9f1c; }
+  .blue { background: #3fa7f5; } .grey { background: #9aa0a6; }
+  .center { text-align: center; }
+  .rule {
+    display: flex; gap: 12px; flex-wrap: wrap; justify-content: center;
+  }
+  .rulebox {
+    flex: 1 1 280px; border-radius: 20px; padding: 16px; text-align: center;
+  }
+  .rulebox.have { background: #e6f4ff; border: 4px solid #3fa7f5; }
+  .rulebox.has  { background: #fff0e0; border: 4px solid #ff9f1c; }
+  .rulebox .word { font-size: 2.6rem; font-weight: bold; }
+  .chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 10px 0; }
+  .chip { background: #fff; border-radius: 14px; padding: 8px 14px; font-size: 1.3rem; box-shadow: 0 3px 0 rgba(0,0,0,.08);}
+  .example { font-size: 1.35rem; margin: 6px 0; }
+  .speak { background: none; border: none; font-size: 1.6rem; cursor: pointer; vertical-align: middle; }
+  .progress { height: 18px; background: #eee; border-radius: 10px; overflow: hidden; margin: 6px 0 4px; }
+  .bar { height: 100%; background: linear-gradient(90deg,#2fbf71,#7be495); width: 0%; transition: width .4s; }
+  .topline { display:flex; justify-content: space-between; font-size: 1.1rem; color:#666; }
+  .pic { font-size: 4.5rem; text-align: center; line-height: 1.2; }
+  .sentence { font-size: 2rem; text-align: center; margin: 12px 0 18px; }
+  .blank {
+    display: inline-block; min-width: 90px; border-bottom: 4px dashed #7b6cf6;
+    color: #7b6cf6; font-weight: bold;
+  }
+  .choices { display: flex; justify-content: center; flex-wrap: wrap; }
+  .choice { min-width: 150px; font-size: 2rem; }
+  .feedback { text-align: center; font-size: 1.6rem; min-height: 2.2em; margin-top: 8px; }
+  .good { color: #1f9d55; } .oops { color: #e8505b; }
+  .basket-row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .basket {
+    flex: 1 1 200px; min-height: 120px; border-radius: 22px; padding: 10px; text-align: center;
+  }
+  .basket h3 { margin: 4px 0 8px; font-size: 2rem; }
+  .basket.have { background: #e6f4ff; border: 4px dashed #3fa7f5; }
+  .basket.has  { background: #fff0e0; border: 4px dashed #ff9f1c; }
+  .sortword { font-size: 2.4rem; text-align: center; margin: 10px 0; }
+  .placed { display: inline-block; background: #fff; padding: 4px 10px; border-radius: 10px; margin: 3px; font-size: 1.1rem; }
+  .stars { font-size: 3.5rem; letter-spacing: 6px; }
+  .shake { animation: shake .35s; }
+  @keyframes shake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-10px)} 75%{transform:translateX(10px)} }
+  .pop { animation: pop .4s; }
+  @keyframes pop { 0%{transform:scale(1)} 50%{transform:scale(1.12)} 100%{transform:scale(1)} }
+  .hidden { display: none; }
+  .home { position: fixed; top: 10px; left: 10px; font-size: 1.8rem; text-decoration: none; background:#fff; border-radius:50%; width:52px; height:52px; display:flex; align-items:center; justify-content:center; box-shadow:0 4px 0 rgba(0,0,0,.1); z-index:5; }
+  .review-item { font-size: 1.3rem; margin: 8px 0; padding: 8px 12px; background: #fff7f8; border-radius: 12px; }
+  .tip { background:#f3f0ff; border-radius:16px; padding:12px; font-size:1.25rem; text-align:center; margin-top:10px;}
+  #confetti { position: fixed; inset: 0; pointer-events: none; overflow: hidden; }
+  .conf { position: absolute; top: -40px; font-size: 2rem; animation: fall 2.2s linear forwards; }
+  @keyframes fall { to { transform: translateY(110vh) rotate(360deg); } }
+</style>
+</head>
+<body>
+<div id="confetti"></div>
+<a class="home" href="index.html" aria-label="Home">🏠</a>
+<div class="wrap">
+  <header><h1>🌟 Has or Have? 🌟</h1></header>
+
+  <!-- HOME -->
+  <section id="home">
+    <div class="card center">
+      <div class="pic">🐻📚🎒</div>
+      <p style="font-size:1.4rem">Let's learn when to say <b style="color:#ff9f1c">has</b> and when to say <b style="color:#3fa7f5">have</b>!</p>
+      <button class="btn big purple" onclick="show('learn')">📖 Learn</button>
+      <button class="btn big green" onclick="startTest()">✏️ Start Test</button>
+    </div>
+  </section>
+
+  <!-- LEARN -->
+  <section id="learn" class="hidden">
+    <div class="card">
+      <h2>The Magic Rule ✨</h2>
+      <div class="rule">
+        <div class="rulebox have">
+          <div class="word" style="color:#3fa7f5">have</div>
+          <div class="chips">
+            <span class="chip">I</span><span class="chip">You</span><span class="chip">We</span><span class="chip">They</span>
+          </div>
+          <div style="font-size:1.1rem">and <b>many</b> people or things<br>(the boys, my friends, two cats)</div>
+          <hr>
+          <div class="example">🙋 I <b>have</b> a pen. <button class="speak" onclick="say('I have a pen')">🔊</button></div>
+          <div class="example">👫 We <b>have</b> a kite. <button class="speak" onclick="say('We have a kite')">🔊</button></div>
+          <div class="example">🐱🐱 The cats <b>have</b> milk. <button class="speak" onclick="say('The cats have milk')">🔊</button></div>
+        </div>
+        <div class="rulebox has">
+          <div class="word" style="color:#ff9f1c">has</div>
+          <div class="chips">
+            <span class="chip">He</span><span class="chip">She</span><span class="chip">It</span>
+          </div>
+          <div style="font-size:1.1rem">and <b>one</b> person or thing<br>(Riya, the dog, my mother)</div>
+          <hr>
+          <div class="example">👦 He <b>has</b> a ball. <button class="speak" onclick="say('He has a ball')">🔊</button></div>
+          <div class="example">👧 Riya <b>has</b> a doll. <button class="speak" onclick="say('Riya has a doll')">🔊</button></div>
+          <div class="example">🐶 The dog <b>has</b> a bone. <button class="speak" onclick="say('The dog has a bone')">🔊</button></div>
+        </div>
+      </div>
+      <div class="tip">💡 Remember: <b>He, She, It → has</b> &nbsp;|&nbsp; <b>I, You, We, They → have</b><br>
+        Say it like a song: <i>"He, she, it — HAS! I, you, we, they — HAVE!"</i>
+        <button class="speak" onclick="say('He, she, it, has! I, you, we, they, have!')">🔊</button></div>
+      <div class="center" style="margin-top:12px">
+        <button class="btn grey" onclick="show('home')">⬅ Back</button>
+        <button class="btn big green" onclick="startTest()">✏️ Start Test</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- TEST -->
+  <section id="test" class="hidden">
+    <div class="card">
+      <div class="topline"><span id="partLabel">Part 1</span><span id="qCount">1 / 20</span></div>
+      <div class="progress"><div class="bar" id="bar"></div></div>
+      <h2 id="qTitle">Fill in the blank</h2>
+      <div id="qArea"></div>
+      <div class="feedback" id="feedback"></div>
+      <div class="center"><button class="btn big blue hidden" id="nextBtn" onclick="nextQ()">Next ➡</button></div>
+    </div>
+  </section>
+
+  <!-- RESULT -->
+  <section id="result" class="hidden">
+    <div class="card center">
+      <h2>🎉 Well Done! 🎉</h2>
+      <div class="stars" id="stars"></div>
+      <p style="font-size:1.8rem" id="scoreText"></p>
+      <p style="font-size:1.3rem" id="msgText"></p>
+      <div id="review" style="text-align:left"></div>
+      <button class="btn big orange hidden" id="retryWrongBtn" onclick="retryWrong()">🔁 Practise my mistakes</button>
+      <button class="btn big green" onclick="startTest()">🔄 New Test</button>
+      <button class="btn purple" onclick="show('learn')">📖 See the Rule</button>
+    </div>
+  </section>
+</div>
+
+<script>
+/* ---------- Question pools (picked fresh every test) ---------- */
+// Part 1: picture + fill in the blank
+const fillPool = [
+  {pic:"👧🐠", s:"Meena ___ a goldfish.", a:"has"},
+  {pic:"👦🥁", s:"He ___ a drum.", a:"has"},
+  {pic:"🙋🧃", s:"I ___ a juice box.", a:"have"},
+  {pic:"👫🌻", s:"We ___ sunflowers in our garden.", a:"have"},
+  {pic:"🐢", s:"The turtle ___ a hard shell.", a:"has"},
+  {pic:"🐯", s:"A tiger ___ stripes.", a:"has"},
+  {pic:"🧒🧒⛱️", s:"They ___ an umbrella.", a:"have"},
+  {pic:"👉🎨", s:"You ___ paints.", a:"have"},
+  {pic:"🐿️🌰", s:"The squirrel ___ a nut.", a:"has"},
+  {pic:"👨‍⚕️🩺", s:"The doctor ___ a stethoscope.", a:"has"},
+  {pic:"🦆🦆", s:"Ducks ___ flat feet.", a:"have"},
+  {pic:"👦🪀", s:"Kabir ___ a yo-yo.", a:"has"},
+  {pic:"🐞", s:"The ladybird ___ black spots.", a:"has"},
+  {pic:"👀", s:"I ___ two eyes.", a:"have"},
+  {pic:"👨‍👩‍👦🚗", s:"We ___ a red car.", a:"have"},
+  {pic:"🌹", s:"The rose ___ thorns.", a:"has"},
+  {pic:"👦👦🏏", s:"The boys ___ a cricket bat.", a:"have"},
+  {pic:"👴🦯", s:"Grandpa ___ a walking stick.", a:"has"},
+  {pic:"🦉", s:"An owl ___ big eyes.", a:"has"},
+  {pic:"🐑🐑", s:"Sheep ___ soft wool.", a:"have"},
+  {pic:"🏫", s:"Our school ___ a big playground.", a:"has"},
+  {pic:"🐜🐜", s:"Ants ___ six legs.", a:"have"}
+];
+// Part 2: sort the naming word into the right basket
+const sortPool = [
+  {w:"I", a:"have"},{w:"You", a:"have"},{w:"We", a:"have"},{w:"They", a:"have"},
+  {w:"He", a:"has"},{w:"She", a:"has"},{w:"It", a:"has"},
+  {w:"Arjun", a:"has"},{w:"The girls", a:"have"},{w:"My father", a:"has"},
+  {w:"The cow", a:"has"},{w:"Three frogs", a:"have"},{w:"My sisters", a:"have"},
+  {w:"Pooja", a:"has"},{w:"The baby", a:"has"},{w:"The children", a:"have"}
+];
+// Part 3: Right or wrong?
+const tfPool = [
+  {pic:"👦🐕", s:"He has a puppy.", ok:true},
+  {pic:"👧🎻", s:"She have a violin.", ok:false, fix:"She has a violin."},
+  {pic:"🙋🍦", s:"I has an ice cream.", ok:false, fix:"I have an ice cream."},
+  {pic:"🧒🧒🎲", s:"They have a game.", ok:true},
+  {pic:"🐘", s:"The elephant has big ears.", ok:true},
+  {pic:"👫🧁", s:"We has cupcakes.", ok:false, fix:"We have cupcakes."},
+  {pic:"🐰", s:"The rabbit have long ears.", ok:false, fix:"The rabbit has long ears."},
+  {pic:"👉🧢", s:"You have a cap.", ok:true},
+  {pic:"🐝🐝", s:"Bees has wings.", ok:false, fix:"Bees have wings."},
+  {pic:"👩‍🌾🌽", s:"The farmer has corn.", ok:true},
+  {pic:"🐓", s:"The hen have chicks.", ok:false, fix:"The hen has chicks."},
+  {pic:"👧👧🪁", s:"The girls have kites.", ok:true}
+];
+
+const N_FILL = 8, N_SORT = 6, N_TF = 6;
+let questions = [], qi = 0, score = 0, wrong = [], answered = false, sortPlaced = {has:[], have:[]};
+
+function shuffle(a){ a = a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; }
+
+function say(t){
+  try { if(!window.speechSynthesis) return; speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(t); u.rate = 0.85; u.lang = "en-IN"; speechSynthesis.speak(u);
+  } catch(e){}
+}
+
+function show(id){
+  ["home","learn","test","result"].forEach(s=>document.getElementById(s).classList.toggle("hidden", s!==id));
+  window.scrollTo(0,0);
+}
+
+function buildTest(list){
+  if(list){ questions = list; }
+  else {
+    questions = [
+      ...shuffle(fillPool).slice(0,N_FILL).map(q=>({type:"fill",...q})),
+      ...shuffle(sortPool).slice(0,N_SORT).map(q=>({type:"sort",...q})),
+      ...shuffle(tfPool).slice(0,N_TF).map(q=>({type:"tf",...q}))
+    ];
+  }
+  qi = 0; score = 0; wrong = []; sortPlaced = {has:[], have:[]};
+}
+
+function startTest(){ buildTest(); show("test"); renderQ(); }
+function retryWrong(){ const w = shuffle(wrong); buildTest(w); show("test"); renderQ(); }
+
+function renderQ(){
+  answered = false;
+  const q = questions[qi];
+  document.getElementById("feedback").textContent = "";
+  document.getElementById("nextBtn").classList.add("hidden");
+  document.getElementById("qCount").textContent = (qi+1) + " / " + questions.length;
+  document.getElementById("bar").style.width = (qi/questions.length*100) + "%";
+  const area = document.getElementById("qArea");
+
+  if(q.type==="fill"){
+    document.getElementById("partLabel").textContent = "Part 1 · Look and fill";
+    document.getElementById("qTitle").textContent = "Choose the right word";
+    const parts = q.s.split("___");
+    area.innerHTML = `<div class="pic">${q.pic}</div>
+      <div class="sentence">${parts[0]}<span class="blank" id="blank">&nbsp;?&nbsp;</span>${parts[1]}
+        <button class="speak" onclick="say('${q.s.replace("___","blank").replace(/'/g,"")}')">🔊</button></div>
+      <div class="choices">
+        <button class="btn choice orange" onclick="answerFill(this,'has')">has</button>
+        <button class="btn choice blue" onclick="answerFill(this,'have')">have</button>
+      </div>`;
+  }
+  else if(q.type==="sort"){
+    document.getElementById("partLabel").textContent = "Part 2 · Sort it";
+    document.getElementById("qTitle").textContent = "Which basket does it go in?";
+    area.innerHTML = `<div class="sortword pop">👉 <b>${q.w}</b> <button class="speak" onclick="say('${q.w}')">🔊</button></div>
+      <div class="basket-row">
+        <div class="basket have"><h3 style="color:#3fa7f5">🧺 have</h3>
+          <button class="btn blue" onclick="answerSort(this,'have')">Put here</button>
+          <div>${sortPlaced.have.map(w=>`<span class="placed">${w}</span>`).join("")}</div></div>
+        <div class="basket has"><h3 style="color:#ff9f1c">🧺 has</h3>
+          <button class="btn orange" onclick="answerSort(this,'has')">Put here</button>
+          <div>${sortPlaced.has.map(w=>`<span class="placed">${w}</span>`).join("")}</div></div>
+      </div>`;
+  }
+  else {
+    document.getElementById("partLabel").textContent = "Part 3 · Right or wrong?";
+    document.getElementById("qTitle").textContent = "Is this sentence correct?";
+    area.innerHTML = `<div class="pic">${q.pic}</div>
+      <div class="sentence">${q.s} <button class="speak" onclick="say('${q.s.replace(/'/g,"")}')">🔊</button></div>
+      <div class="choices">
+        <button class="btn choice green" onclick="answerTF(this,true)">👍 Right</button>
+        <button class="btn choice pink" onclick="answerTF(this,false)">👎 Wrong</button>
+      </div>`;
+  }
+}
+
+const cheers = ["Super! 🌟","Great job! 🎉","You got it! 👏","Wow! ⭐","Awesome! 🥳","Yay! 🌈"];
+function cheer(){ return cheers[Math.floor(Math.random()*cheers.length)]; }
+function ruleFor(word){
+  const w = word.toLowerCase();
+  if(["i","you","we","they"].includes(w)) return `With "${word}" we always use "have".`;
+  if(["he","she","it"].includes(w)) return `With "${word}" we always use "has".`;
+  return null;
+}
+
+function lockButtons(){ document.querySelectorAll("#qArea button.btn").forEach(b=>b.disabled=true); }
+
+function finish(correct, el, msgWrong, spoken){
+  answered = true; lockButtons();
+  const fb = document.getElementById("feedback");
+  if(correct){ score++; fb.innerHTML = `<span class="good">${cheer()}</span>`; el.classList.add("pop"); burst(6); }
+  else { wrong.push(questions[qi]); fb.innerHTML = `<span class="oops">Oops! ${msgWrong}</span>`; el.classList.add("shake"); }
+  if(spoken) say(spoken);
+  document.getElementById("nextBtn").classList.remove("hidden");
+}
+
+function answerFill(el, choice){
+  if(answered) return;
+  const q = questions[qi], full = q.s.replace("___", q.a);
+  const blank = document.getElementById("blank");
+  blank.textContent = q.a; blank.style.color = choice===q.a ? "#1f9d55" : "#e8505b";
+  finish(choice===q.a, el, `It is <b>${q.a}</b>: "${full}"`, full);
+}
+
+function answerSort(el, choice){
+  if(answered) return;
+  const q = questions[qi];
+  sortPlaced[q.a].push(q.w);
+  const r = ruleFor(q.w);
+  const many = q.a==="have" ? "more than one" : "only one";
+  finish(choice===q.a, el, `"${q.w}" goes with <b>${q.a}</b>. ${r || `It means ${many}.`}`, `${q.w} ${q.a}`);
+}
+
+function answerTF(el, choice){
+  if(answered) return;
+  const q = questions[qi];
+  const msg = q.ok ? `This sentence is right!` : `It should be: "<b>${q.fix}</b>"`;
+  const fb = document.getElementById("feedback");
+  finish(choice===q.ok, el, msg, q.ok ? q.s : q.fix);
+  if(choice===q.ok && !q.ok) fb.innerHTML += `<br><span style="font-size:1.3rem">Correct way: "<b>${q.fix}</b>"</span>`;
+}
+
+function nextQ(){
+  qi++;
+  if(qi < questions.length) renderQ(); else showResult();
+}
+
+function showResult(){
+  document.getElementById("bar").style.width = "100%";
+  const total = questions.length, pct = score/total;
+  const starCount = pct===1 ? 3 : pct>=0.7 ? 2 : pct>=0.4 ? 1 : 0;
+  document.getElementById("stars").textContent = "⭐".repeat(starCount) + "☆".repeat(3-starCount);
+  document.getElementById("scoreText").innerHTML = `You got <b>${score}</b> out of <b>${total}</b>`;
+  document.getElementById("msgText").textContent =
+    pct===1 ? "Perfect! You are a Has-Have Champion! 🏆" :
+    pct>=0.7 ? "Very good! Practise your mistakes to get 3 stars!" :
+    "Good try! Read the rule again and try once more. You can do it! 💪";
+  const rv = document.getElementById("review");
+  if(wrong.length){
+    rv.innerHTML = `<h3 style="text-align:center;color:#e8505b">Let's remember these:</h3>` + wrong.map(q=>{
+      if(q.type==="fill") return `<div class="review-item">✅ ${q.s.replace("___","<b>"+q.a+"</b>")}</div>`;
+      if(q.type==="sort") return `<div class="review-item">✅ ${q.w} → <b>${q.a}</b></div>`;
+      return `<div class="review-item">✅ ${q.ok ? q.s : q.fix}</div>`;
+    }).join("") + `<div class="tip">💡 He, She, It → <b>has</b> &nbsp;|&nbsp; I, You, We, They → <b>have</b></div>`;
+    document.getElementById("retryWrongBtn").classList.remove("hidden");
+  } else { rv.innerHTML = ""; document.getElementById("retryWrongBtn").classList.add("hidden"); burst(40); }
+  show("result");
+  say(pct===1 ? "Perfect! You are a champion!" : "Well done! You got " + score + " out of " + total);
+}
+
+function burst(n){
+  const box = document.getElementById("confetti"), items = ["⭐","🎉","🌈","🎈","✨"];
+  for(let i=0;i<n;i++){
+    const s = document.createElement("span"); s.className="conf";
+    s.textContent = items[Math.floor(Math.random()*items.length)];
+    s.style.left = Math.random()*100+"vw"; s.style.animationDelay = (Math.random()*0.6)+"s";
+    box.appendChild(s); setTimeout(()=>s.remove(), 3000);
+  }
+}
+</script>
+</body>
+</html>
