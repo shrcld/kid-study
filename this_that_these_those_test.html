@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>This That These Those</title>
+<meta name="theme-color" content="#ff9f1c">
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  [hidden] { display: none !important; }
+  body {
+    margin: 0; min-height: 100vh; color: #333;
+    font-family: "Comic Sans MS", "Chalkboard SE", "Segoe UI", Arial, sans-serif;
+    background: linear-gradient(180deg, #fff7d6 0%, #ffe3ec 100%);
+  }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 16px; }
+  a.home { color: #5a4fcf; font-weight: bold; text-decoration: none; font-size: 1.1rem; }
+  h1 { font-size: 2.1rem; color: #e8505b; margin: 8px 0 4px; text-align: center; }
+  .sub { text-align: center; color: #5a4fcf; font-size: 1.2rem; margin: 0 0 16px; }
+  .box { background: #fff; border-radius: 24px; padding: 20px; box-shadow: 0 6px 0 rgba(0,0,0,.08); margin-bottom: 16px; }
+  h2 { margin: 0 0 12px; font-size: 1.5rem; color: #ff9f1c; }
+
+  /* rule grid */
+  .rules { display: grid; grid-template-columns: auto 1fr 1fr; gap: 8px; align-items: stretch; }
+  .rules .hd { font-weight: bold; text-align: center; padding: 8px; font-size: 1.15rem; color: #555; }
+  .rules .cell { border-radius: 18px; padding: 12px 6px; text-align: center; font-size: 1.05rem; }
+  .rules .w { display: block; font-size: 1.9rem; font-weight: bold; }
+  .rules .pic { font-size: 1.8rem; display: block; }
+  .near1 { background: #e6f4ff; } .near1 .w { color: #1f78c8; }
+  .nearN { background: #e8f8ee; } .nearN .w { color: #1d8f52; }
+  .far1  { background: #fff0e0; } .far1 .w  { color: #d9730d; }
+  .farN  { background: #fde8ef; } .farN .w  { color: #c23a6a; }
+  .tip { background: #fff7d6; border-radius: 16px; padding: 12px 14px; margin-top: 14px; font-size: 1.1rem; line-height: 1.5; }
+  .bigbtn { display: block; width: 100%; font: inherit; font-size: 1.5rem; font-weight: bold; color: #fff; background: #ff6b8b;
+    border: 0; border-radius: 20px; padding: 16px; margin-top: 16px; cursor: pointer; box-shadow: 0 6px 0 #d94f6f; }
+  .bigbtn:active { transform: translateY(4px); box-shadow: 0 2px 0 #d94f6f; }
+  .bigbtn.blue { background: #3fa7f5; box-shadow: 0 6px 0 #2a83c8; }
+
+  /* quiz */
+  .top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 1.1rem; font-weight: bold; color: #666; }
+  .stars { color: #f5b400; font-size: 1.3rem; }
+  .bar { height: 12px; background: #f1e4ea; border-radius: 10px; overflow: hidden; margin: 10px 0 16px; }
+  .bar i { display: block; height: 100%; width: 0; background: #2fbf71; border-radius: 10px; transition: width .3s; }
+  .part { display: inline-block; background: #ffe7c2; color: #a35a00; border-radius: 12px; padding: 4px 12px; font-size: 1rem; font-weight: bold; }
+  .qpic { font-size: 4.2rem; text-align: center; margin: 10px 0 2px; line-height: 1.1; }
+  .sentence { font-size: 1.7rem; text-align: center; line-height: 1.5; margin: 6px 0 16px; }
+  .gap { display: inline-block; min-width: 3.6em; border-bottom: 4px solid #5a4fcf; color: #5a4fcf; font-weight: bold; }
+  .speak { font: inherit; font-size: 1.05rem; background: #f0edff; color: #5a4fcf; border: 0; border-radius: 14px; padding: 6px 14px; cursor: pointer; }
+  .opts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .opt { font: inherit; font-size: 1.8rem; font-weight: bold; padding: 18px 8px; border-radius: 20px; border: 3px solid #e5dbe0;
+    background: #fff; color: #333; cursor: pointer; box-shadow: 0 5px 0 #e5dbe0; }
+  .opt:active { transform: translateY(3px); box-shadow: 0 2px 0 #e5dbe0; }
+  .opt.right { background: #2fbf71; border-color: #2fbf71; color: #fff; box-shadow: 0 5px 0 #23985a; }
+  .opt.wrong { background: #ffe1e1; border-color: #f07a7a; color: #c33; box-shadow: none; animation: wob .3s; }
+  .opt:disabled { cursor: default; }
+  @keyframes wob { 25% { transform: translateX(-6px) } 75% { transform: translateX(6px) } }
+  @media (prefers-reduced-motion: reduce) { .opt.wrong { animation: none } .bar i { transition: none } }
+  .fb { min-height: 3.2em; text-align: center; font-size: 1.25rem; margin-top: 14px; line-height: 1.4; }
+  .fb.ok { color: #1d8f52; font-weight: bold; }
+  .fb.no { color: #c33; }
+  .clue { display: inline-flex; gap: 6px; flex-wrap: wrap; justify-content: center; margin-top: 6px; }
+  .chip { background: #fff7d6; border-radius: 12px; padding: 4px 10px; color: #7a5a00; font-weight: bold; }
+  button:focus-visible { outline: 4px solid #5a4fcf; outline-offset: 3px; }
+
+  /* results */
+  .score { text-align: center; font-size: 3rem; font-weight: bold; color: #e8505b; margin: 6px 0; }
+  .msg { text-align: center; font-size: 1.3rem; margin: 0 0 12px; }
+  .list { display: grid; gap: 8px; }
+  .row { border-radius: 14px; padding: 10px 12px; font-size: 1.15rem; line-height: 1.4; }
+  .row.ok { background: #e8f8ee; } .row.no { background: #ffecec; }
+  .row b { color: #1d8f52; } .row s { color: #c33; margin-right: 6px; }
+  .secthead { font-weight: bold; color: #888; margin: 12px 0 4px; }
+  @media (max-width: 480px) {
+    .sentence { font-size: 1.4rem; } .opt { font-size: 1.5rem; padding: 14px 6px; }
+    .rules .w { font-size: 1.5rem; } .rules .cell { font-size: .95rem; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="home" href="index.html">← My Study Corner</a>
+  <h1>This, That, These, Those</h1>
+  <p class="sub">Pronouns III · Practice test</p>
+
+  <!-- LEARN -->
+  <section class="box" id="learn">
+    <h2>👀 First, remember the trick</h2>
+    <div class="rules">
+      <div></div><div class="hd">☝️ One thing</div><div class="hd">🖐️ Many things</div>
+      <div class="hd">🤲<br>Near</div>
+      <div class="cell near1"><span class="w">This</span><span class="pic">✏️</span>This is my pencil.</div>
+      <div class="cell nearN"><span class="w">These</span><span class="pic">🖍️🖍️🖍️</span>These are my crayons.</div>
+      <div class="hd">👉<br>Far</div>
+      <div class="cell far1"><span class="w">That</span><span class="pic">🌈</span>That is a rainbow.</div>
+      <div class="cell farN"><span class="w">Those</span><span class="pic">🐦🐦🐦</span>Those are birds.</div>
+    </div>
+    <div class="tip">
+      <b>Ask two questions every time:</b><br>
+      1. Is it <b>near</b> me or <b>far</b> away?<br>
+      2. Is it <b>one</b> thing or <b>many</b> things?<br>
+      <b>Action trick:</b> Touch something near you and say <b>"This!"</b> Point far away and say <b>"That!"</b> Do it with many things: <b>"These!"</b> and <b>"Those!"</b>
+    </div>
+    <button class="bigbtn" id="go" type="button">Start the test ▶</button>
+  </section>
+
+  <!-- QUIZ -->
+  <section class="box" id="quiz" hidden>
+    <div class="top">
+      <span id="qno">Question 1 of 18</span>
+      <span class="stars">⭐ <span id="starN">0</span></span>
+    </div>
+    <div class="bar"><i id="prog"></i></div>
+    <span class="part" id="part">Part A</span>
+    <div class="qpic" id="pic"></div>
+    <div class="sentence" id="sent"></div>
+    <div style="text-align:center;margin-bottom:14px"><button class="speak" id="speak" type="button">🔊 Read to me</button></div>
+    <div class="opts" id="opts"></div>
+    <div class="fb" id="fb" aria-live="polite"></div>
+  </section>
+
+  <!-- RESULT -->
+  <section class="box" id="result" hidden>
+    <h2>🏆 Your score</h2>
+    <div class="score" id="score"></div>
+    <p class="msg" id="msg"></p>
+    <button class="bigbtn blue" id="fix" type="button">Practise my mistakes again 🔁</button>
+    <button class="bigbtn" id="again" type="button">Take the whole test again</button>
+    <div class="secthead">Check your answers</div>
+    <div class="list" id="list"></div>
+  </section>
+</div>
+
+<script>
+// Questions taken only from the worksheet "Pronouns III".
+// near: true/false, many: true/false, used for the clue on a wrong answer.
+const A = [
+  { s: "___ is my pencil which I am holding.", a: "This", pic: "✏️🤚", near: true, many: false },
+  { s: "___ are birds flying high in the sky.", a: "Those", pic: "🐦🐦🐦", near: false, many: true },
+  { s: "___ is the school building across the road.", a: "That", pic: "🏫", near: false, many: false },
+  { s: "___ is the rainbow that I can see far away.", a: "That", pic: "🌈", near: false, many: false },
+  { s: "___ are my colourful crayons lying here on the table.", a: "These", pic: "🖍️🖍️🖍️", near: true, many: true },
+  { s: "___ is my water bottle kept beside me.", a: "This", pic: "🍼", near: true, many: false },
+  { s: "___ are the mountains visible far away.", a: "Those", pic: "⛰️⛰️", near: false, many: true },
+  { s: "___ is the toy car I am holding in my hand.", a: "This", pic: "🚗🤚", near: true, many: false },
+  { s: "___ are the aeroplanes flying far above the clouds.", a: "Those", pic: "✈️☁️✈️", near: false, many: true },
+  { s: "___ is the tree standing right beside my house.", a: "This", pic: "🌳🏠", near: true, many: false },
+].map(q => ({ ...q, part: "A", opts: ["This", "That", "These", "Those"] }));
+
+const B = [
+  { s: "Can you help me carry ___ boxes?", a: "these", o: ["this", "these"], pic: "📦📦", near: true, many: true },
+  { s: "Look at ___ castle on the hill.", a: "that", o: ["that", "those"], pic: "🏰", near: false, many: false },
+  { s: "I need ___ spoon to stir my tea.", a: "this", o: ["this", "these"], pic: "🥄☕", near: true, many: false },
+  { s: "We can't reach to pluck ___ apples at the top of the tree.", a: "those", o: ["that", "those"], pic: "🍎🌳🍎", near: false, many: true },
+  { s: "Please put ___ pencils in your bag.", a: "these", o: ["this", "these"], pic: "✏️✏️🎒", near: true, many: true },
+  { s: "Who lives in ___ house across the road?", a: "that", o: ["that", "those"], pic: "🏠", near: false, many: false },
+  { s: "I don't know ___ people over there.", a: "those", o: ["that", "those"], pic: "🧍🧍‍♀️🧍", near: false, many: true },
+  { s: "Is ___ milk still fresh?", a: "this", o: ["this", "these"], pic: "🥛", near: true, many: false },
+].map(q => ({ ...q, part: "B", opts: q.o }));
+
+const $ = id => document.getElementById(id);
+let qs = [], i = 0, stars = 0, tries = 0, log = [];
+
+function shuffle(a) { a = a.slice(); for (let k = a.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [a[k], a[j]] = [a[j], a[k]]; } return a; }
+
+function start(list) {
+  qs = list || [...shuffle(A), ...shuffle(B)];
+  i = 0; stars = 0; log = [];
+  $("learn").hidden = true; $("result").hidden = true; $("quiz").hidden = false;
+  show();
+  window.scrollTo(0, 0);
+}
+
+function show() {
+  const q = qs[i]; tries = 0;
+  $("qno").textContent = `Question ${i + 1} of ${qs.length}`;
+  $("starN").textContent = stars;
+  $("prog").style.width = (i / qs.length * 100) + "%";
+  $("part").textContent = q.part === "A" ? "Part A · Fill in the blank" : "Part B · Choose the right word";
+  $("pic").textContent = q.pic;
+  $("sent").innerHTML = q.s.replace("___", '<span class="gap">?</span>');
+  $("fb").textContent = ""; $("fb").className = "fb";
+  const box = $("opts"); box.innerHTML = "";
+  q.opts.forEach(w => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "opt"; b.textContent = w;
+    b.onclick = () => pick(b, w);
+    box.appendChild(b);
+  });
+}
+
+function clueFor(q) {
+  const word = q.a.charAt(0).toUpperCase() + q.a.slice(1);
+  return `<div class="clue"><span class="chip">${q.near ? "🤲 Near" : "👉 Far"}</span><span class="chip">${q.many ? "🖐️ Many" : "☝️ One"}</span><span class="chip">= ${word}</span></div>`;
+}
+
+function pick(btn, w) {
+  const q = qs[i];
+  if (w === q.a) {
+    const firstTry = tries === 0;
+    if (firstTry) stars++;
+    log.push({ q, first: firstTry, wrong: log._wrong });
+    log._wrong = null;
+    btn.classList.add("right");
+    $("opts").querySelectorAll(".opt").forEach(b => b.disabled = true);
+    $("sent").innerHTML = q.s.replace("___", `<span class="gap">${w}</span>`);
+    $("starN").textContent = stars;
+    $("fb").className = "fb ok";
+    $("fb").innerHTML = (firstTry ? ["Super! ⭐", "Well done! ⭐", "Correct! ⭐", "Great job! ⭐"][Math.floor(Math.random() * 4)] : "Yes, now you got it! 👍") + clueFor(q);
+    say(q.s.replace("___", w));
+    setTimeout(next, firstTry ? 1400 : 2000);
+  } else {
+    if (tries === 0) log._wrong = w;
+    tries++;
+    btn.classList.add("wrong"); btn.disabled = true;
+    $("fb").className = "fb no";
+    $("fb").innerHTML = `Not <b>${w}</b>. Think: is it near or far? One or many?` + (tries >= 1 ? clueFor(q) : "");
+  }
+}
+
+function next() { i++; i < qs.length ? show() : finish(); }
+
+function finish() {
+  $("quiz").hidden = true; $("result").hidden = false;
+  const total = log.length, pct = Math.round(stars / total * 100);
+  $("score").textContent = `${stars} / ${total} ⭐`;
+  $("msg").textContent = pct === 100 ? "Perfect! You are a pronoun star! 🌟" : pct >= 80 ? "Very good! Practise the red ones once more." : "Good try! Let's practise the mistakes again.";
+  const row = r => {
+    const word = r.q.a.charAt(0).toUpperCase() + r.q.a.slice(1);
+    const filled = r.q.s.replace("___", `<b>${r.q.s.startsWith("___") ? word : r.q.a}</b>`);
+    return `<div class="row ${r.first ? "ok" : "no"}">${r.first ? "✅" : "❌ <s>" + r.wrong + "</s>"} ${filled}</div>`;
+  };
+  const a = log.filter(r => r.q.part === "A"), b = log.filter(r => r.q.part === "B");
+  $("list").innerHTML = (a.length ? `<div class="secthead">Part A</div>` + a.map(row).join("") : "") + (b.length ? `<div class="secthead">Part B</div>` + b.map(row).join("") : "");
+  $("fix").hidden = log.every(r => r.first);
+  $("prog").style.width = "100%";
+  window.scrollTo(0, 0);
+}
+
+let voice = null;
+function say(text) {
+  try {
+    if (!("speechSynthesis" in window)) return;
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text.replace("___", "blank"));
+    u.rate = 0.85; u.lang = "en-IN";
+    speechSynthesis.speak(u);
+  } catch (e) {}
+}
+if (!("speechSynthesis" in window)) $("speak").hidden = true;
+$("speak").onclick = () => say(qs[i].s);
+$("go").onclick = () => start();
+$("again").onclick = () => start();
+$("fix").onclick = () => {
+  const miss = log.filter(r => !r.first).map(r => r.q);
+  start(shuffle(miss.concat(miss)));   // each mistake comes back twice
+};
+</script>
+</body>
+</html>
