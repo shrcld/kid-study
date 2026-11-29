@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Study Corner</title>
+<meta name="theme-color" content="#ff6b8b">
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0; min-height: 100vh; color: #333;
+    font-family: "Comic Sans MS", "Chalkboard SE", "Segoe UI", Arial, sans-serif;
+    background: linear-gradient(180deg, #fff7d6 0%, #ffe3ec 100%);
+  }
+  .wrap { max-width: 820px; margin: 0 auto; padding: 18px; }
+  header { text-align: center; margin: 10px 0 20px; }
+  h1 { font-size: 2.4rem; color: #e8505b; margin: 6px 0; }
+  .hello { font-size: 1.3rem; color: #5a4fcf; margin: 0; }
+  .subject { margin: 22px 0; }
+  .subject h2 {
+    display: inline-block; font-size: 1.6rem; margin: 0 0 12px;
+    padding: 6px 18px; border-radius: 16px; color: #fff;
+  }
+  .english h2 { background: #ff9f1c; }
+  .maths h2   { background: #3fa7f5; }
+  .evs h2     { background: #2fbf71; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; }
+  a.card, div.card {
+    display: block; text-decoration: none; color: inherit;
+    background: #fff; border-radius: 22px; padding: 18px; text-align: center;
+    box-shadow: 0 6px 0 rgba(0,0,0,.08); transition: transform .08s;
+  }
+  a.card:active { transform: translateY(4px); box-shadow: 0 2px 0 rgba(0,0,0,.08); }
+  .emoji { font-size: 3rem; display: block; }
+  .title { font-size: 1.35rem; font-weight: bold; margin-top: 6px; }
+  .tag { font-size: 1rem; color: #888; margin-top: 4px; }
+  .soon { opacity: .55; border: 3px dashed #ccc; box-shadow: none; }
+  footer { text-align: center; color: #999; font-size: .95rem; margin: 30px 0 10px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>🌟 My Study Corner 🌟</h1>
+    <p class="hello" id="hello">Tap a card to start!</p>
+  </header>
+
+  <!-- ENGLISH -->
+  <section class="subject english">
+    <h2>📖 English</h2>
+    <div class="grid">
+      <a class="card" href="has_have_practice.html">
+        <span class="emoji">🧸</span>
+        <div class="title">Has or Have?</div>
+        <div class="tag">Practice test</div>
+      </a>
+      <!-- To add a new English quiz, copy the <a class="card"> block above and change the file name, emoji and title. -->
+    </div>
+  </section>
+
+  <!-- MATHS -->
+  <section class="subject maths">
+    <h2>🔢 Maths</h2>
+    <div class="grid">
+      <div class="card soon"><span class="emoji">➕</span><div class="title">Coming soon</div></div>
+    </div>
+  </section>
+
+  <!-- EVS -->
+  <section class="subject evs">
+    <h2>🌳 EVS</h2>
+    <div class="grid">
+      <div class="card soon"><span class="emoji">🌱</span><div class="title">Coming soon</div></div>
+    </div>
+  </section>
+
+  <footer>Practise a little every day! 💪</footer>
+</div>
+<script>
+  const h = new Date().getHours();
+  document.getElementById("hello").textContent =
+    (h < 12 ? "Good morning! ☀️" : h < 17 ? "Good afternoon! 🌤️" : "Good evening! 🌙") + " Tap a card to start!";
+</script>
+</body>
+</html>
