@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<title>Food We Eat – EVS Quiz</title>
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0; font-family: "Comic Sans MS", "Chalkboard SE", "Segoe UI", Arial, sans-serif;
+    background: linear-gradient(180deg, #e9fbe9 0%, #fff4d6 100%);
+    min-height: 100vh; color: #333;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 16px 16px 40px; }
+  header { text-align: center; }
+  h1 { font-size: 2.1rem; margin: 8px 0 4px; color: #1f9d55; }
+  h2 { font-size: 1.6rem; color: #5a4fcf; margin: 6px 0 12px; text-align:center; }
+  .card { background: #fff; border-radius: 24px; padding: 20px; margin: 14px 0; box-shadow: 0 6px 0 rgba(0,0,0,0.08); }
+  .btn {
+    font-family: inherit; font-size: 1.4rem; border: none; border-radius: 18px;
+    padding: 14px 22px; margin: 6px; cursor: pointer; color: #fff;
+    box-shadow: 0 5px 0 rgba(0,0,0,0.18); transition: transform .08s;
+  }
+  .btn:active { transform: translateY(3px); box-shadow: 0 2px 0 rgba(0,0,0,0.18); }
+  .big { font-size: 1.8rem; padding: 18px 40px; }
+  .purple { background: #7b6cf6; } .green { background: #2fbf71; } .orange { background: #ff9f1c; }
+  .blue { background: #3fa7f5; } .grey { background: #9aa0a6; } .pink { background:#ff6b8b; }
+  .center { text-align: center; }
+  .pic { font-size: 4.2rem; text-align: center; line-height: 1.2; }
+  .hidden { display: none; }
+  .home { position: fixed; top: 10px; left: 10px; font-size: 1.8rem; text-decoration: none; background:#fff; border-radius:50%; width:52px; height:52px; display:flex; align-items:center; justify-content:center; box-shadow:0 4px 0 rgba(0,0,0,.1); z-index:5; }
+  .speak { background: none; border: none; font-size: 1.6rem; cursor: pointer; vertical-align: middle; }
+
+  /* learn */
+  .branches { display:flex; gap:10px; flex-wrap:wrap; }
+  .branch { flex:1 1 210px; border-radius:20px; padding:12px; }
+  .branch h3 { margin:2px 0 8px; font-size:1.45rem; text-align:center; }
+  .branch ul { margin:0; padding-left:20px; font-size:1.2rem; line-height:1.55; }
+  .b1 { background:#fff0e0; border:4px solid #ff9f1c; }
+  .b2 { background:#e6f4ff; border:4px solid #3fa7f5; }
+  .b3 { background:#e7f9ee; border:4px solid #2fbf71; }
+  .tip { background:#f3f0ff; border-radius:16px; padding:12px; font-size:1.25rem; text-align:center; margin-top:12px; }
+
+  /* quiz */
+  .progress { height: 18px; background: #eee; border-radius: 10px; overflow: hidden; margin: 6px 0 4px; }
+  .bar { height: 100%; background: linear-gradient(90deg,#2fbf71,#7be495); width: 0%; transition: width .4s; }
+  .topline { display:flex; justify-content: space-between; font-size: 1.1rem; color:#666; }
+  .tagline { display:inline-block; background:#f3f0ff; color:#5a4fcf; border-radius:12px; padding:3px 12px; font-size:1rem; }
+  .qpic { font-size: 4.2rem; text-align:center; margin: 6px 0; line-height:1.15; }
+  .qtext { font-size: 1.75rem; text-align: center; margin: 8px 0 16px; }
+  .blank { display:inline-block; min-width:90px; border-bottom:4px dashed #7b6cf6; color:#7b6cf6; font-weight:bold; }
+  .choices { display: flex; justify-content: center; flex-wrap: wrap; }
+  .choice { min-width: 150px; font-size: 1.6rem; background:#7b6cf6; }
+  .choice .em { display:block; font-size:2.6rem; }
+  .choice.right { background:#2fbf71 !important; }
+  .choice.wrong { background:#e8505b !important; }
+  .choice.dim { opacity:.45; }
+  .pickgrid { display:flex; flex-wrap:wrap; justify-content:center; gap:10px; }
+  .pick { width:118px; padding:10px 4px; border-radius:18px; background:#fff; border:4px solid #ddd; font-family:inherit; font-size:1.05rem; cursor:pointer; color:#333; }
+  .pick .em { display:block; font-size:2.8rem; }
+  .pick.on { border-color:#7b6cf6; background:#f3f0ff; }
+  .pick.right { border-color:#2fbf71; background:#e7f9ee; }
+  .pick.wrong { border-color:#e8505b; background:#ffecee; }
+  .pick.missed { border-color:#ff9f1c; border-style:dashed; }
+  .tiles { display:flex; justify-content:center; flex-wrap:wrap; gap:8px; margin:10px 0; }
+  .tile { font-family:inherit; font-size:1.9rem; width:58px; height:62px; border:none; border-radius:14px; background:#ffcf5c; box-shadow:0 4px 0 rgba(0,0,0,.15); cursor:pointer; color:#333; }
+  .tile.used { visibility:hidden; }
+  .slots { display:flex; justify-content:center; flex-wrap:wrap; gap:6px; margin:10px 0; }
+  .slot { width:44px; height:56px; border-bottom:4px solid #7b6cf6; font-size:2rem; text-align:center; line-height:56px; color:#5a4fcf; font-weight:bold; }
+  .slot.fixed { color:#333; border-bottom-color:#ccc; }
+  .slot.next { background:#f3f0ff; border-radius:8px 8px 0 0; }
+  .orderline { display:flex; justify-content:center; gap:8px; flex-wrap:wrap; min-height:60px; margin:10px 0; }
+  .ordered { background:#e7f9ee; border-radius:14px; padding:8px 14px; font-size:1.3rem; }
+  .feedback { text-align: center; font-size: 1.45rem; min-height: 2.2em; margin-top: 10px; }
+  .good { color: #1f9d55; } .oops { color: #e8505b; }
+  .why { font-size:1.2rem; color:#555; margin-top:4px; }
+  .stars { font-size: 3.5rem; letter-spacing: 6px; }
+  .review-item { font-size: 1.2rem; margin: 8px 0; padding: 8px 12px; background: #fff7f8; border-radius: 12px; }
+  .shake { animation: shake .35s; }
+  @keyframes shake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-10px)} 75%{transform:translateX(10px)} }
+  .pop { animation: pop .4s; }
+  @keyframes pop { 0%{transform:scale(1)} 50%{transform:scale(1.12)} 100%{transform:scale(1)} }
+  #confetti { position: fixed; inset: 0; pointer-events: none; overflow: hidden; }
+  .conf { position: absolute; top: -40px; font-size: 2rem; animation: fall 2.2s linear forwards; }
+  @keyframes fall { to { transform: translateY(110vh) rotate(360deg); } }
+</style>
+</head>
+<body>
+<div id="confetti"></div>
+<a class="home" href="index.html" aria-label="Home">🏠</a>
+<div class="wrap">
+  <header><h1>🍎 Food We Eat 🥛</h1><div style="color:#666">EVS · Chapter 12</div></header>
+
+  <!-- HOME -->
+  <section id="home">
+    <div class="card center">
+      <div class="pic">🍌🥬🧀🥚</div>
+      <p style="font-size:1.4rem">Meals, food from plants and animals, and eating right!</p>
+      <button class="btn big purple" onclick="show('learn')">📖 Quick Recap</button>
+      <button class="btn big green" onclick="startQuiz()">✏️ Start Quiz</button>
+    </div>
+  </section>
+
+  <!-- LEARN -->
+  <section id="learn" class="hidden">
+    <div class="card">
+      <h2>Food We Eat 🌟 <button class="speak" onclick="say('We need food to live. Food helps us grow. It gives us energy to work and play.')">🔊</button></h2>
+      <p class="center" style="font-size:1.25rem;margin-top:0">We need food to <b>live</b>, to <b>grow</b>, and for <b>energy</b> to work and play.</p>
+      <div class="branches">
+        <div class="branch b1">
+          <h3>🍽️ Meals</h3>
+          <ul>
+            <li>🌅 <b>Breakfast</b> – morning, 8:00 AM. First meal.</li>
+            <li>☀️ <b>Lunch</b> – afternoon, 1:00 PM.</li>
+            <li>🌙 <b>Dinner</b> – night, 8:00 PM. Last meal.</li>
+            <li>🍪 <b>Snack</b> – between meals: fruits, biscuits, dry fruits.</li>
+          </ul>
+        </div>
+        <div class="branch b2">
+          <h3>🌱🐄 Types of food</h3>
+          <ul>
+            <li><b>From plants:</b> 🍌🍇🍎🍊 fruits, 🥬🥦🫛 vegetables, 🥜 dried fruits</li>
+            <li><b>Milk</b> from 🐄 cows, 🐃 buffaloes, 🐐 goats</li>
+            <li><b>Dairy products</b> are made from milk: ghee, butter, cheese, curd</li>
+            <li><b>From animals:</b> 🍖 meat, 🥚 eggs, 🐟 fish</li>
+          </ul>
+        </div>
+        <div class="branch b3">
+          <h3>✅ Eating right</h3>
+          <ul>
+            <li>👍 Eat fresh, well-cooked food</li>
+            <li>👎 Don't eat <b>stale</b> food (stale = no longer fresh)</li>
+            <li>👍 Wash fruits well</li>
+            <li>👎 Not too many chocolates or fried food</li>
+            <li>👎 Don't waste food</li>
+          </ul>
+        </div>
+      </div>
+      <div class="tip">💡 Memory trick: <b>B</b>reakfast → <b>L</b>unch → <b>D</b>inner = "<b>B</b>ig <b>L</b>ion <b>D</b>ances" 🦁<br>
+        A small bite of food is called a <b>morsel</b>. 😋
+        <button class="speak" onclick="say('Breakfast, lunch, dinner. Big Lion Dances! A small bite of food is called a morsel.')">🔊</button></div>
+      <div class="center" style="margin-top:12px">
+        <button class="btn grey" onclick="show('home')">⬅ Back</button>
+        <button class="btn big green" onclick="startQuiz()">✏️ Start Quiz</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUIZ -->
+  <section id="quiz" class="hidden">
+    <div class="card">
+      <div class="topline"><span class="tagline" id="tag">Meals</span><span id="qCount">1 / 20</span></div>
+      <div class="progress"><div class="bar" id="bar"></div></div>
+      <div id="qArea"></div>
+      <div class="feedback" id="fb"></div>
+      <div class="center"><button class="btn big blue hidden" id="nextBtn" onclick="next()">Next ➡</button></div>
+    </div>
+  </section>
+
+  <!-- RESULT -->
+  <section id="result" class="hidden">
+    <div class="card center">
+      <h2 id="resTitle">Well done!</h2>
+      <div class="stars" id="stars"></div>
+      <p style="font-size:1.6rem" id="score"></p>
+      <div id="review" style="text-align:left"></div>
+      <div class="tip">🗣️ <b>Teach it back!</b> Tell someone at home: the 3 meals, 2 foods from plants, 2 foods from animals, and 1 rule for eating right.</div>
+      <div class="tip">📅 Play again <b>tomorrow</b> and in <b>3 days</b> – practising after a gap helps you never forget!</div>
+      <button class="btn big green" onclick="startQuiz()">🔁 Play Again</button>
+      <button class="btn purple" onclick="show('learn')">📖 Recap</button>
+    </div>
+  </section>
+</div>
+
+<script>
+/* ---------- Question bank (only from Chapter 12 pages 62–67) ---------- */
+const MEALS = "Meals", TYPES = "Plants or animals?", RIGHT = "Eating right", WORDS = "Words";
+const BANK = [
+  // Meals
+  {tag:MEALS, type:"mcq", pic:"🌅🍞🍎", q:"Which meal do we eat in the morning?", opts:[["Breakfast","🌅"],["Lunch","☀️"],["Dinner","🌙"]], a:0, why:"Breakfast is the first meal of the day."},
+  {tag:MEALS, type:"mcq", pic:"🌙🍽️", q:"Which meal is eaten at night?", opts:[["Breakfast","🌅"],["Dinner","🌙"],["Lunch","☀️"],["Morsel","😋"]], a:1, why:"Dinner is the last meal of the day."},
+  {tag:MEALS, type:"mcq", pic:"☀️🍛", q:"We eat lunch in the ___.", opts:[["Morning","🌅"],["Afternoon","☀️"],["Night","🌙"]], a:1, why:"Lunch is eaten in the afternoon."},
+  {tag:MEALS, type:"mcq", pic:"🥇🍽️", q:"Which is the FIRST meal of the day?", opts:[["Dinner","🌙"],["Lunch","☀️"],["Breakfast","🌅"]], a:2, why:"Breakfast comes first, in the morning."},
+  {tag:MEALS, type:"mcq", pic:"🏁🍽️", q:"Which is the LAST meal of the day?", opts:[["Dinner","🌙"],["Breakfast","🌅"],["Snack","🍪"]], a:0, why:"Dinner is the last meal, at night."},
+  {tag:MEALS, type:"order", pic:"⏰", q:"Tap the meals in the right order, from morning to night.", items:[["Breakfast","🌅"],["Lunch","☀️"],["Dinner","🌙"]], why:"Breakfast → Lunch → Dinner (Big Lion Dances 🦁)"},
+  {tag:MEALS, type:"mcq", pic:"⏰ 01:00 PM", q:"It is 1:00 PM. Which meal is it time for?", opts:[["Breakfast","🌅"],["Lunch","☀️"],["Dinner","🌙"]], a:1, why:"Lunch time is 1:00 PM in the afternoon."},
+  {tag:MEALS, type:"mcq", pic:"⏰ 08:00 AM", q:"It is 8:00 AM. Which meal is it time for?", opts:[["Dinner","🌙"],["Lunch","☀️"],["Breakfast","🌅"]], a:2, why:"8:00 AM is morning – breakfast time!"},
+  {tag:MEALS, type:"mcq", pic:"🍪🍌🥜", q:"Food we eat between our main meals is called a ___.", opts:[["Snack","🍪"],["Dinner","🌙"],["Dairy","🧀"]], a:0, why:"A snack is a light meal between main meals."},
+  {tag:MEALS, type:"pick", q:"Tap ALL the snacks from your book.", items:[["Fruits","🍌",1],["Biscuits","🍪",1],["Dry fruits","🥜",1],["Pizza","🍕",0],["Chips","🍟",0]], why:"Fruits, biscuits and dry fruits are snacks."},
+  {tag:MEALS, type:"mcq", pic:"⏰✅", q:"We should eat our meals ___.", opts:[["Late","🐢"],["On time","⏰"],["Never","🚫"]], a:1, why:"We should eat our meals on time."},
+  {tag:MEALS, type:"mcq", pic:"💪🏃", q:"Why do we need food?", opts:[["To grow and get energy","💪"],["Only to look nice","🎀"],["To sleep all day","😴"]], a:0, why:"Food helps us grow and gives us energy to work and play."},
+
+  // Plants or animals (sorting)
+  ...[["Bananas","🍌",0],["Grapes","🍇",0],["Apples","🍎",0],["Oranges","🍊",0],["Cabbage","🥬",0],["Cauliflower","🥦",0],["Peas","🫛",0],["Ladies' fingers","🌿",0],["Dried fruits","🥜",0],
+      ["Milk","🥛",1],["Eggs","🥚",1],["Fish","🐟",1],["Meat","🍖",1],["Cheese","🧀",1]]
+    .map(([n,e,an]) => ({tag:TYPES, type:"mcq", pic:e, q:`Where do we get <b>${n}</b> from?`, opts:[["Plants","🌱"],["Animals","🐄"]], a:an,
+      why: an ? (["Cheese"].includes(n) ? "Cheese is made from milk, and milk comes from animals." : `${n} come${n==="Milk"||n==="Fish"||n==="Meat"?"s":""} from animals.`) : `${n} come${n==="Cabbage"||n==="Cauliflower"?"s":""} from plants.`})),
+  {tag:TYPES, type:"mcq", pic:"🥕🥬🫛", q:"We get vegetables from ___.", opts:[["Plants","🌱"],["Animals","🐄"]], a:0, why:"Vegetables come from plants."},
+  {tag:TYPES, type:"pick", q:"Tap ALL the animals that give us milk.", items:[["Cow","🐄",1],["Buffalo","🐃",1],["Goat","🐐",1],["Fish","🐟",0],["Chicken","🐔",0]], why:"We get milk from cows, buffaloes and goats."},
+  {tag:TYPES, type:"mcq", pic:"🥛➡️🧀", q:"Food items we make from milk are called ___.", opts:[["Dairy products","🧀"],["Snacks","🍪"],["Vegetables","🥬"]], a:0, why:"Food made from milk = dairy products."},
+  {tag:TYPES, type:"pick", q:"Tap ALL the dairy products (made from milk).", items:[["Ghee","🫙",1],["Cheese","🧀",1],["Curd","🥣",1],["Butter","🧈",1],["Apple","🍎",0],["Eggs","🥚",0]], why:"Ghee, cheese, curd and butter are made from milk."},
+  {tag:TYPES, type:"mcq", pic:"🌱", q:"Which of these do we get from plants?", opts:[["Eggs","🥚"],["Milk","🥛"],["Vegetables","🥬"],["Cheese","🧀"]], a:2, why:"Vegetables come from plants. The others come from animals."},
+  {tag:TYPES, type:"mcq", pic:"🐔🐟", q:"We get meat and eggs from animals such as chicken and ___.", opts:[["Fish","🐟"],["Peas","🫛"],["Grapes","🍇"]], a:0, why:"Chicken and fish give us meat and eggs."},
+
+  // Eating right
+  ...[["Eat fresh and well-cooked food.","🍲✨",1],["Eat stale food.","🤢🍞",0],["Wash fruits well before eating.","🚿🍎",1],
+      ["Eat lots and lots of chocolates.","🍫🍫🍫",0],["Eat too much fried food every day.","🍟🍟",0],["Throw away (waste) food.","🗑️🍛",0]]
+    .map(([s,e,good]) => ({tag:RIGHT, type:"mcq", pic:e, q:`Is this a good habit?<br><b>${s}</b>`, opts:[["Good","👍"],["Not good","👎"]], a: good?0:1,
+      why: good ? "Yes! That keeps us healthy." : "No! " + (s.includes("stale")?"Stale food is not fresh. It can make us sick.":s.includes("waste")?"We should not waste food.":"Too much is not good for us.")})),
+  {tag:RIGHT, type:"mcq", pic:"🚫🍽️", q:"What kind of food should we NOT eat?", opts:[["Stale","🤢"],["Fresh","✨"],["Well-cooked","🍲"],["Clean","🧼"]], a:0, why:"Stale food is no longer fresh."},
+  {tag:RIGHT, type:"pick", q:"Make a healthy sandwich 🥪! Tap ALL the healthy items.", items:[["Bread","🍞",1],["Tomato","🍅",1],["Onion","🧅",1],["Cabbage","🥬",1],["Cucumber","🥒",1],["Chips","🍟",0],["Ice cream","🍨",0],["Chocolate","🍫",0],["Pizza","🍕",0]], why:"Bread, tomato, onion, cabbage and cucumber make a healthy sandwich."},
+
+  // Words
+  {tag:WORDS, type:"spell", pic:"🍽️", q:"Spell the word: <b>Meel</b> ❌ ➜ ?", word:"MEAL", show:[0], why:"M-E-A-L, meal."},
+  {tag:WORDS, type:"spell", pic:"🌅🍞", q:"Spell the word: <b>Brakefast</b> ❌ ➜ ?", word:"BREAKFAST", show:[0,5,6,7,8], why:"B-R-E-A-K-F-A-S-T, breakfast."},
+  {tag:WORDS, type:"spell", pic:"🍌🍎🍇", q:"We get these from plants: F _ _ i _ s", word:"FRUITS", show:[0,3,5], why:"F-R-U-I-T-S, fruits."},
+  {tag:WORDS, type:"spell", pic:"🥚", q:"We get these from animals: E _ _ s", word:"EGGS", show:[0,3], why:"E-G-G-S, eggs."},
+  {tag:WORDS, type:"spell", pic:"🥛", q:"We get this from animals: _ _ i _ k", word:"MILK", show:[2,3], why:"M-I-L-K, milk."},
+  {tag:WORDS, type:"mcq", pic:"😋🥄", q:"A small piece or bite of food is called a ___.", opts:[["Morsel","😋"],["Meal","🍽️"],["Snack","🍪"]], a:0, why:"A small bite of food is a morsel."},
+  {tag:WORDS, type:"mcq", pic:"🍞💚", q:"What does <b>stale</b> mean?", opts:[["No longer fresh","🤢"],["Very tasty","😋"],["Very hot","🔥"]], a:0, why:"Stale means no longer fresh."},
+  {tag:WORDS, type:"mcq", pic:"⏰🍽️", q:"The food we eat at a particular time of the day is called a ___.", opts:[["Meal","🍽️"],["Morsel","😋"],["Dairy product","🧀"]], a:0, why:"That is the meaning of a meal."},
+];
+
+/* Pick a mixed (interleaved) set each time so practice stays fresh */
+const PER_TAG = {[MEALS]:7, [TYPES]:7, [RIGHT]:5, [WORDS]:5};
+let queue = [], idx = 0, firstTry = 0, total = 0, missed = [], answered = false, retrying = false, current = null;
+
+function shuffle(a){ a = a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; }
+function show(id){ ["home","learn","quiz","result"].forEach(s=>document.getElementById(s).classList.toggle("hidden", s!==id)); window.scrollTo(0,0); }
+function say(t){ try { if(!window.speechSynthesis) return; speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(t.replace(/<[^>]+>/g,"").replace(/_+/g,"blank")); u.rate = 0.85; u.lang = "en-IN"; speechSynthesis.speak(u);} catch(e){} }
+
+function startQuiz(){
+  // make sure order and pick questions (higher effort) are always included
+  let chosen = [];
+  for (const t of [MEALS,TYPES,RIGHT,WORDS]) {
+    const pool = BANK.filter(q=>q.tag===t);
+    const must = pool.filter(q=>q.type==="order"||q.type==="pick");
+    const rest = shuffle(pool.filter(q=>!must.includes(q)));
+    chosen = chosen.concat(must, rest.slice(0, Math.max(0, PER_TAG[t]-must.length)));
+  }
+  // interleave: avoid two questions of same tag in a row where possible
+  let s = shuffle(chosen), out = [];
+  while (s.length) { const k = s.findIndex(q => !out.length || q.tag !== out[out.length-1].tag); out.push(s.splice(k<0?0:k,1)[0]); }
+  queue = out; total = out.length; idx = 0; firstTry = 0; missed = []; retrying = false;
+  show("quiz"); render();
+}
+
+function render(){
+  answered = false; current = queue[idx];
+  const q = current;
+  document.getElementById("tag").textContent = retrying ? "🔁 Try again" : q.tag;
+  document.getElementById("qCount").textContent = retrying ? `Retry ${idx+1} / ${queue.length}` : `${idx+1} / ${total}`;
+  document.getElementById("bar").style.width = (retrying ? 100 : (idx/total*100)) + "%";
+  document.getElementById("fb").innerHTML = "";
+  document.getElementById("nextBtn").classList.add("hidden");
+  const area = document.getElementById("qArea");
+  let h = q.pic ? `<div class="qpic">${q.pic}</div>` : "";
+  h += `<div class="qtext">${q.q} <button class="speak" onclick="sayQ()">🔊</button></div>`;
+  if (q.type==="mcq") {
+    const order = q.opts.length===2 ? [0,1] : shuffle(q.opts.map((_,i)=>i));
+    h += `<div class="choices">` + order.map(i=>`<button class="btn choice" data-i="${i}" onclick="answerMcq(this,${i})"><span class="em">${q.opts[i][1]}</span>${q.opts[i][0]}</button>`).join("") + `</div>`;
+  } else if (q.type==="pick") {
+    h += `<div class="pickgrid">` + shuffle(q.items.map((it,i)=>i)).map(i=>`<button class="pick" data-i="${i}" onclick="this.classList.toggle('on')"><span class="em">${q.items[i][1]}</span>${q.items[i][0]}</button>`).join("") + `</div>
+         <div class="center"><button class="btn green" id="checkBtn" onclick="checkPick()">✔ Check</button></div>`;
+  } else if (q.type==="order") {
+    q._got = [];
+    h += `<div class="orderline" id="ordLine"></div><div class="choices">` + shuffle(q.items.map((_,i)=>i)).map(i=>`<button class="btn choice" onclick="tapOrder(this,${i})"><span class="em">${q.items[i][1]}</span>${q.items[i][0]}</button>`).join("") + `</div>`;
+  } else if (q.type==="spell") {
+    q._fill = {}; q._pos = nextBlank(q, -1);
+    const need = [...q.word].filter((_,i)=>!q.show.includes(i));
+    const extra = shuffle("AEIOURSTLNKBDGMP".split("").filter(c=>!need.includes(c))).slice(0, Math.min(3, 8-need.length+1));
+    h += `<div class="slots" id="slots"></div><div class="tiles">` + shuffle(need.concat(extra)).map((c,i)=>`<button class="tile" onclick="tapTile(this,'${c}')">${c}</button>`).join("") + `</div>
+          <div class="center"><button class="btn grey" onclick="undoTile()">⌫ Undo</button></div>`;
+  }
+  area.innerHTML = h;
+  if (q.type==="spell") drawSlots();
+}
+function sayQ(){ const q=current; let t=q.q.replace("<br>"," ");
+  if(q.type==="mcq") t += ". " + q.opts.map(o=>o[0]).join(", or ");
+  if(q.type==="spell") t = "Spell the word " + q.word.toLowerCase();
+  say(t); }
+
+function mark(ok){
+  answered = true;
+  const q = current, fb = document.getElementById("fb");
+  if (ok) {
+    if (!retrying && !q._wrong) firstTry++;
+    fb.innerHTML = `<span class="good pop" style="display:inline-block">${shuffle(["🎉 Super!","⭐ Great job!","🌈 Yes, correct!","👏 Well done!"])[0]}</span><div class="why">${q.why}</div>`;
+  } else {
+    if (!retrying) { q._wrong = true; missed.push(q); }
+    fb.innerHTML = `<span class="oops">Oops! 💭</span><div class="why">${q.why}</div>`;
+    document.querySelector(".card").classList.add("shake"); setTimeout(()=>document.querySelector(".card").classList.remove("shake"),400);
+  }
+  say((ok?"Correct! ":"Oops! ") + q.why);
+  document.getElementById("nextBtn").classList.remove("hidden");
+}
+
+function answerMcq(btn, i){
+  if (answered) return;
+  const q = current, ok = i===q.a;
+  document.querySelectorAll(".choice").forEach(b=>{ const bi=+b.dataset.i; if(bi===q.a) b.classList.add("right"); else if(b===btn) b.classList.add("wrong"); else b.classList.add("dim"); });
+  mark(ok);
+}
+function checkPick(){
+  if (answered) return;
+  const q = current; let ok = true;
+  document.querySelectorAll(".pick").forEach(b=>{ const it=q.items[+b.dataset.i], on=b.classList.contains("on");
+    if (on && it[2]) b.classList.add("right"); else if (on && !it[2]) { b.classList.add("wrong"); ok=false; } else if (!on && it[2]) { b.classList.add("missed"); ok=false; } });
+  document.getElementById("checkBtn").classList.add("hidden");
+  mark(ok);
+}
+function tapOrder(btn, i){
+  if (answered) return;
+  const q = current;
+  q._got.push(i); btn.style.visibility = "hidden";
+  document.getElementById("ordLine").innerHTML = q._got.map((k,n)=>`<span class="ordered">${n+1}. ${q.items[k][1]} ${q.items[k][0]}</span>`).join("");
+  if (q._got.length === q.items.length) mark(q._got.every((k,n)=>k===n));
+}
+function nextBlank(q, from){ for (let i=from+1;i<q.word.length;i++) if(!q.show.includes(i) && !q._fill?.[i]) return i; return -1; }
+function drawSlots(){ const q=current;
+  document.getElementById("slots").innerHTML = [...q.word].map((c,i)=> q.show.includes(i) ? `<div class="slot fixed">${c}</div>` : `<div class="slot ${i===q._pos?'next':''}">${q._fill[i]?.c||""}</div>`).join(""); }
+function tapTile(btn, c){
+  const q = current; if (answered || q._pos<0) return;
+  q._fill[q._pos] = {c, btn}; btn.classList.add("used");
+  q._pos = nextBlank(q, -1); drawSlots();
+  if (q._pos < 0) { const ok = [...q.word].every((ch,i)=>q.show.includes(i) || q._fill[i].c===ch); mark(ok); }
+}
+function undoTile(){
+  const q = current; if (answered) return;
+  const filled = Object.keys(q._fill).map(Number); if(!filled.length) return;
+  const last = Math.max(...filled); q._fill[last].btn.classList.remove("used"); delete q._fill[last];
+  q._pos = nextBlank(q, -1); drawSlots();
+}
+
+function next(){
+  idx++;
+  if (idx < queue.length) return render();
+  if (!retrying && missed.length) {   // repeat the missed ones right away (retrieval practice)
+    retrying = true; queue = shuffle(missed); idx = 0;
+    document.getElementById("fb").innerHTML = "";
+    return render();
+  }
+  finish();
+}
+function finish(){
+  const pct = firstTry/total;
+  const st = pct>=0.9?3:pct>=0.7?2:1;
+  document.getElementById("stars").textContent = "⭐".repeat(st) + "☆".repeat(3-st);
+  document.getElementById("resTitle").textContent = st===3 ? "🏆 Food Champion!" : st===2 ? "🌟 Very good!" : "💪 Good try!";
+  document.getElementById("score").innerHTML = `You got <b>${firstTry}</b> out of <b>${total}</b> right the first time!`;
+  document.getElementById("review").innerHTML = missed.length
+    ? `<h2 style="font-size:1.3rem">📝 Remember these:</h2>` + missed.map(q=>`<div class="review-item">${q.pic||""} ${q.why}</div>`).join("")
+    : `<p class="center" style="font-size:1.3rem">No mistakes – amazing! 🎯</p>`;
+  BANK.forEach(q=>delete q._wrong);
+  show("result"); if (st>=2) confetti();
+  say(document.getElementById("resTitle").textContent + " You got " + firstTry + " out of " + total);
+}
+function confetti(){
+  const box = document.getElementById("confetti"), items = ["🍎","🍌","🥕","⭐","🎉","🧀"];
+  for (let i=0;i<30;i++){ const s=document.createElement("span"); s.className="conf"; s.textContent=items[i%items.length];
+    s.style.left=Math.random()*100+"vw"; s.style.animationDelay=Math.random()*0.8+"s"; box.appendChild(s); setTimeout(()=>s.remove(),3200); }
+}
+</script>
+</body>
+</html>
