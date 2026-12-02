@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<title>Means of Transport – EVS Quiz</title>
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0; font-family: "Comic Sans MS", "Chalkboard SE", "Segoe UI", Arial, sans-serif;
+    background: linear-gradient(180deg, #e3f2fd 0%, #f1f8e9 100%);
+    min-height: 100vh; color: #333;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 16px 16px 40px; }
+  header { text-align: center; }
+  h1 { font-size: 2.1rem; margin: 8px 0 4px; color: #1f9d55; }
+  h2 { font-size: 1.6rem; color: #5a4fcf; margin: 6px 0 12px; text-align:center; }
+  .card { background: #fff; border-radius: 24px; padding: 20px; margin: 14px 0; box-shadow: 0 6px 0 rgba(0,0,0,0.08); }
+  .btn {
+    font-family: inherit; font-size: 1.4rem; border: none; border-radius: 18px;
+    padding: 14px 22px; margin: 6px; cursor: pointer; color: #fff;
+    box-shadow: 0 5px 0 rgba(0,0,0,0.18); transition: transform .08s;
+  }
+  .btn:active { transform: translateY(3px); box-shadow: 0 2px 0 rgba(0,0,0,0.18); }
+  .big { font-size: 1.8rem; padding: 18px 40px; }
+  .purple { background: #7b6cf6; } .green { background: #2fbf71; } .orange { background: #ff9f1c; }
+  .blue { background: #3fa7f5; } .grey { background: #9aa0a6; } .pink { background:#ff6b8b; }
+  .center { text-align: center; }
+  .pic { font-size: 4.2rem; text-align: center; line-height: 1.2; }
+  .hidden { display: none; }
+  .home { position: fixed; top: 10px; left: 10px; font-size: 1.8rem; text-decoration: none; background:#fff; border-radius:50%; width:52px; height:52px; display:flex; align-items:center; justify-content:center; box-shadow:0 4px 0 rgba(0,0,0,.1); z-index:5; }
+  .speak { background: none; border: none; font-size: 1.6rem; cursor: pointer; vertical-align: middle; }
+
+  /* learn */
+  .branches { display:flex; gap:10px; flex-wrap:wrap; }
+  .branch { flex:1 1 210px; border-radius:20px; padding:12px; }
+  .branch h3 { margin:2px 0 8px; font-size:1.45rem; text-align:center; }
+  .branch ul { margin:0; padding-left:20px; font-size:1.2rem; line-height:1.55; }
+  .b1 { background:#fff0e0; border:4px solid #ff9f1c; }
+  .b2 { background:#e6f4ff; border:4px solid #3fa7f5; }
+  .b3 { background:#e7f9ee; border:4px solid #2fbf71; }
+  .tip { background:#f3f0ff; border-radius:16px; padding:12px; font-size:1.25rem; text-align:center; margin-top:12px; }
+
+  /* quiz */
+  .progress { height: 18px; background: #eee; border-radius: 10px; overflow: hidden; margin: 6px 0 4px; }
+  .bar { height: 100%; background: linear-gradient(90deg,#2fbf71,#7be495); width: 0%; transition: width .4s; }
+  .topline { display:flex; justify-content: space-between; font-size: 1.1rem; color:#666; }
+  .tagline { display:inline-block; background:#f3f0ff; color:#5a4fcf; border-radius:12px; padding:3px 12px; font-size:1rem; }
+  .qpic { font-size: 4.2rem; text-align:center; margin: 6px 0; line-height:1.15; }
+  .qtext { font-size: 1.75rem; text-align: center; margin: 8px 0 16px; }
+  .blank { display:inline-block; min-width:90px; border-bottom:4px dashed #7b6cf6; color:#7b6cf6; font-weight:bold; }
+  .choices { display: flex; justify-content: center; flex-wrap: wrap; }
+  .choice { min-width: 150px; font-size: 1.6rem; background:#7b6cf6; }
+  .choice .em { display:block; font-size:2.6rem; }
+  .choice.right { background:#2fbf71 !important; }
+  .choice.wrong { background:#e8505b !important; }
+  .choice.dim { opacity:.45; }
+  .pickgrid { display:flex; flex-wrap:wrap; justify-content:center; gap:10px; }
+  .pick { width:118px; padding:10px 4px; border-radius:18px; background:#fff; border:4px solid #ddd; font-family:inherit; font-size:1.05rem; cursor:pointer; color:#333; }
+  .pick .em { display:block; font-size:2.8rem; }
+  .pick.on { border-color:#7b6cf6; background:#f3f0ff; }
+  .pick.right { border-color:#2fbf71; background:#e7f9ee; }
+  .pick.wrong { border-color:#e8505b; background:#ffecee; }
+  .pick.missed { border-color:#ff9f1c; border-style:dashed; }
+  .tiles { display:flex; justify-content:center; flex-wrap:wrap; gap:8px; margin:10px 0; }
+  .tile { font-family:inherit; font-size:1.9rem; width:58px; height:62px; border:none; border-radius:14px; background:#ffcf5c; box-shadow:0 4px 0 rgba(0,0,0,.15); cursor:pointer; color:#333; }
+  .tile.used { visibility:hidden; }
+  .slots { display:flex; justify-content:center; flex-wrap:wrap; gap:6px; margin:10px 0; }
+  .slot { width:44px; height:56px; border-bottom:4px solid #7b6cf6; font-size:2rem; text-align:center; line-height:56px; color:#5a4fcf; font-weight:bold; }
+  .slot.fixed { color:#333; border-bottom-color:#ccc; }
+  .slot.next { background:#f3f0ff; border-radius:8px 8px 0 0; }
+  .orderline { display:flex; justify-content:center; gap:8px; flex-wrap:wrap; min-height:60px; margin:10px 0; }
+  .ordered { background:#e7f9ee; border-radius:14px; padding:8px 14px; font-size:1.3rem; }
+  .feedback { text-align: center; font-size: 1.45rem; min-height: 2.2em; margin-top: 10px; }
+  .good { color: #1f9d55; } .oops { color: #e8505b; }
+  .why { font-size:1.2rem; color:#555; margin-top:4px; }
+  .stars { font-size: 3.5rem; letter-spacing: 6px; }
+  .review-item { font-size: 1.2rem; margin: 8px 0; padding: 8px 12px; background: #fff7f8; border-radius: 12px; }
+  .shake { animation: shake .35s; }
+  @keyframes shake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-10px)} 75%{transform:translateX(10px)} }
+  .pop { animation: pop .4s; }
+  @keyframes pop { 0%{transform:scale(1)} 50%{transform:scale(1.12)} 100%{transform:scale(1)} }
+  #confetti { position: fixed; inset: 0; pointer-events: none; overflow: hidden; }
+  .conf { position: absolute; top: -40px; font-size: 2rem; animation: fall 2.2s linear forwards; }
+  @keyframes fall { to { transform: translateY(110vh) rotate(360deg); } }
+</style>
+</head>
+<body>
+<div id="confetti"></div>
+<a class="home" href="index.html" aria-label="Home">🏠</a>
+<div class="wrap">
+  <header><h1>🚌 Means of Transport ✈️</h1><div style="color:#666">EVS · Chapter 17</div></header>
+
+  <!-- HOME -->
+  <section id="home">
+    <div class="card center">
+      <div class="pic">🚗🚢🚁🚲</div>
+      <p style="font-size:1.4rem">Vehicles on land, in the air and on water – and the story of the wheel!</p>
+      <button class="btn big purple" onclick="show('learn')">📖 Quick Recap</button>
+      <button class="btn big green" onclick="startQuiz()">✏️ Start Quiz</button>
+    </div>
+  </section>
+
+  <!-- LEARN -->
+  <section id="learn" class="hidden">
+    <div class="card">
+      <h2>Means of Transport 🌟 <button class="speak" onclick="say('Things used to transport people or goods are called vehicles. The vehicles we use to travel are called means of transport.')">🔊</button></h2>
+      <p class="center" style="font-size:1.25rem;margin-top:0"><b>Transport</b> = to take people or goods from one place to another.<br>
+        Things used to transport people or goods are <b>vehicles</b>. The vehicles we use to travel are <b>means of transport</b>.</p>
+      <div class="branches">
+        <div class="branch b1">
+          <h3>🛣️ Land</h3>
+          <ul>
+            <li>🚆 Trains, 🚗 cars, 🚌 buses</li>
+            <li>🛺 Auto rickshaws, 🏍️ motorcycles, 🚲 bicycles</li>
+            <li>🐎 Carts – in small towns and villages</li>
+          </ul>
+        </div>
+        <div class="branch b2">
+          <h3>☁️ Air</h3>
+          <ul>
+            <li>✈️ Aeroplanes, 🚁 helicopters, 🛩️ gliders</li>
+            <li>⚡ Air transport is the <b>fastest</b></li>
+            <li>🚀 Rockets travel in <b>space</b></li>
+          </ul>
+        </div>
+        <div class="branch b3">
+          <h3>🌊 Water</h3>
+          <ul>
+            <li>🚢 Ships, ⛴️ steamers</li>
+            <li>🚣 Boats, ⛵ yachts</li>
+          </ul>
+        </div>
+      </div>
+      <div class="tip">🌍 <b>Far-off places:</b> trains, aeroplanes, ships &nbsp;|&nbsp; 🏘️ <b>Nearby places:</b> cars, buses, bicycles, scooters</div>
+      <div class="tip">🪵➡️🛞 Early humans saw a log rolling down a hill. That gave the idea of the <b>wheel</b>, and wheels were fixed to <b>carts</b>!</div>
+      <div class="tip">💡 Memory trick: transport goes by <b>L-A-W</b> → <b>L</b>and 🛣️, <b>A</b>ir ☁️, <b>W</b>ater 🌊
+        <button class="speak" onclick="say('Land, Air, Water. L A W, law! Air transport is the fastest.')">🔊</button></div>
+      <div class="center" style="margin-top:12px">
+        <button class="btn grey" onclick="show('home')">⬅ Back</button>
+        <button class="btn big green" onclick="startQuiz()">✏️ Start Quiz</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUIZ -->
+  <section id="quiz" class="hidden">
+    <div class="card">
+      <div class="topline"><span class="tagline" id="tag">Meals</span><span id="qCount">1 / 20</span></div>
+      <div class="progress"><div class="bar" id="bar"></div></div>
+      <div id="qArea"></div>
+      <div class="feedback" id="fb"></div>
+      <div class="center"><button class="btn big blue hidden" id="nextBtn" onclick="next()">Next ➡</button></div>
+    </div>
+  </section>
+
+  <!-- RESULT -->
+  <section id="result" class="hidden">
+    <div class="card center">
+      <h2 id="resTitle">Well done!</h2>
+      <div class="stars" id="stars"></div>
+      <p style="font-size:1.6rem" id="score"></p>
+      <div id="review" style="text-align:left"></div>
+      <div class="tip">🗣️ <b>Teach it back!</b> Tell someone at home: 2 vehicles for land, air and water, the fastest transport, and the story of the wheel.</div>
+      <div class="tip">📅 Play again <b>tomorrow</b> and in <b>3 days</b> – practising after a gap helps you never forget!</div>
+      <button class="btn big green" onclick="startQuiz()">🔁 Play Again</button>
+      <button class="btn purple" onclick="show('learn')">📖 Recap</button>
+    </div>
+  </section>
+</div>
+
+<script>
+/* ---------- Question bank (only from Chapter 17 pages 91–95) ---------- */
+const SORT = "Land, air or water?", BASICS = "Vehicles", USES = "Near, far & the wheel", WORDS = "Words";
+const LAW = [["Land","🛣️"],["Air","☁️"],["Water","🌊"]];
+const BANK = [
+  // Land / Air / Water sorting
+  ...[["car","🚗",0],["bus","🚌",0],["train","🚆",0],["auto rickshaw","🛺",0],["motorcycle","🏍️",0],["bicycle","🚲",0],
+      ["aeroplane","✈️",1],["helicopter","🚁",1],["glider","🛩️",1],
+      ["ship","🚢",2],["steamer","⛴️",2],["boat","🚣",2],["yacht","⛵",2]]
+    .map(([n,e,k]) => ({tag:SORT, type:"mcq", pic:e, q:`Where does ${/^[aeiou]/.test(n)?"an":"a"} <b>${n}</b> travel?`, opts:LAW, a:k,
+       why:`${n[0].toUpperCase()+n.slice(1)}${n==="bus"?"es":"s"} are used to travel ${["on land","by air","on water"][k]}.`})),
+  {tag:SORT, type:"pick", q:"☁️ Tap ALL the vehicles that travel by AIR.", items:[["Aeroplane","✈️",1],["Helicopter","🚁",1],["Glider","🛩️",1],["Bus","🚌",0],["Ship","🚢",0],["Bicycle","🚲",0]], why:"Aeroplanes, helicopters and gliders travel by air."},
+  {tag:SORT, type:"pick", q:"🌊 Tap ALL the vehicles that travel on WATER.", items:[["Ship","🚢",1],["Boat","🚣",1],["Yacht","⛵",1],["Steamer","⛴️",1],["Car","🚗",0],["Helicopter","🚁",0]], why:"Ships, steamers, boats and yachts travel on water."},
+  {tag:SORT, type:"pick", q:"🛣️ Tap ALL the vehicles that travel on LAND.", items:[["Train","🚆",1],["Auto rickshaw","🛺",1],["Motorcycle","🏍️",1],["Bus","🚌",1],["Aeroplane","✈️",0],["Yacht","⛵",0]], why:"Trains, auto rickshaws, motorcycles and buses travel on land."},
+  {tag:SORT, type:"mcq", pic:"⛵", q:"Yachts are used to travel on ___.", opts:LAW, a:2, why:"Yachts travel on water."},
+  {tag:SORT, type:"mcq", pic:"🚌", q:"Buses are used to travel on ___.", opts:LAW, a:0, why:"Buses travel on land."},
+  {tag:SORT, type:"mcq", pic:"🛣️", q:"Which of these moves on land?", opts:[["Aeroplane","✈️"],["Ship","🚢"],["Boat","🚣"],["Car","🚗"]], a:3, why:"A car moves on land."},
+  {tag:SORT, type:"mcq", pic:"☁️", q:"Which is an example of air transport?", opts:[["Helicopter","🚁"],["Cart","🐎"],["Train","🚆"],["Motorcycle","🏍️"]], a:0, why:"A helicopter travels by air."},
+
+  // Basics
+  {tag:BASICS, type:"mcq", pic:"📦➡️🏠", q:"What does <b>transport</b> mean?", opts:[["To take people or goods from one place to another","🚚"],["To eat food","🍎"],["To sleep","😴"]], a:0, why:"Transport means to take people or goods from one place to another."},
+  {tag:BASICS, type:"mcq", pic:"🚗🚌🚆", q:"Things used to transport people or goods are called ___.", opts:[["Vehicles","🚗"],["Animals","🐄"],["Houses","🏠"]], a:0, why:"Things used to transport people or goods are vehicles."},
+  {tag:BASICS, type:"mcq", pic:"🧳🚆", q:"The vehicles we use to travel are called ___.", opts:[["Means of transport","🚌"],["Means of food","🍎"],["Toys","🧸"]], a:0, why:"The vehicles we use to travel are called means of transport."},
+  {tag:BASICS, type:"mcq", pic:"⚡", q:"Which is the FASTEST means of transport?", opts:[["Air transport","✈️"],["Water transport","🚢"],["Land transport","🚌"]], a:0, why:"Air transport is the fastest means of transport."},
+  {tag:BASICS, type:"mcq", pic:"🌌", q:"What is used to travel in space?", opts:[["Rocket","🚀"],["Bus","🚌"],["Boat","🚣"]], a:0, why:"Rockets are used to travel in space."},
+  {tag:BASICS, type:"pick", q:"Tap ALL the vehicles from your book.", items:[["Car","🚗",1],["Bus","🚌",1],["Train","🚆",1],["Ship","🚢",1],["Aeroplane","✈️",1],["House","🏠",0],["Tree","🌳",0]], why:"Cars, buses, trains, ships and aeroplanes are vehicles."},
+
+  // Uses, wheel, cycling
+  {tag:USES, type:"pick", q:"🌍 Tap ALL the vehicles we usually use to go to FAR-OFF places.", items:[["Train","🚆",1],["Aeroplane","✈️",1],["Ship","🚢",1],["Bicycle","🚲",0],["Scooter","🛵",0]], why:"Trains, aeroplanes and ships take us to far-off places."},
+  {tag:USES, type:"pick", q:"🏘️ Tap ALL the vehicles we usually use to go to NEARBY places.", items:[["Car","🚗",1],["Bus","🚌",1],["Bicycle","🚲",1],["Scooter","🛵",1],["Aeroplane","✈️",0],["Ship","🚢",0]], why:"Cars, buses, bicycles and scooters take us to nearby places."},
+  {tag:USES, type:"order", pic:"🛞", q:"Put the story of the wheel in order.", items:[["A log rolls down a hill","🪵"],["The wheel is invented","🛞"],["Wheels are fixed to carts","🐎"]], why:"Log rolling → wheel invented → wheels on carts."},
+  {tag:USES, type:"mcq", pic:"🪵⛰️", q:"Early humans saw a log of wood rolling down a hill. This led to the invention of the ___.", opts:[["Wheel","🛞"],["Boat","🚣"],["Kite","🪁"]], a:0, why:"The rolling log gave the idea of the wheel."},
+  {tag:USES, type:"mcq", pic:"🐎🛞", q:"Why did people fix wheels to their carts?", opts:[["To move carts easily, even on uneven ground","🛞"],["To make carts fly","☁️"],["To make carts float","🌊"]], a:0, why:"Wheels helped them move carts easily, even on uneven ground."},
+  {tag:USES, type:"mcq", pic:"🏡🐎", q:"In small towns and villages, people sometimes travel and carry things on ___.", opts:[["Carts","🐎"],["Rockets","🚀"],["Yachts","⛵"]], a:0, why:"In small towns and villages, people use carts."},
+  {tag:USES, type:"pick", q:"🛞 Tap ALL the vehicles that move on wheels.", items:[["Car","🚗",1],["Bus","🚌",1],["Bicycle","🚲",1],["Cart","🐎",1],["Boat","🚣",0],["Yacht","⛵",0]], why:"Cars, buses, bicycles and carts move on wheels."},
+  {tag:USES, type:"mcq", pic:"🇳🇱🚲", q:"In the Netherlands, people travel more by ___.", opts:[["Bicycle","🚲"],["Aeroplane","✈️"],["Ship","🚢"]], a:0, why:"The Netherlands is a country of cyclists!"},
+  {tag:USES, type:"mcq", pic:"🚲🌳", q:"Fewer cars and buses on the roads means ___.", opts:[["Less smoke in the air","🌬️"],["More smoke in the air","💨"]], a:0, why:"Cycling means less smoke in the air."},
+
+  // Words
+  {tag:WORDS, type:"spell", noExtra:true, pic:"🚲", q:"Unscramble the letters: <b>BILCCEY</b>", word:"BICYCLE", show:[], why:"B-I-C-Y-C-L-E, bicycle."},
+  {tag:WORDS, type:"spell", noExtra:true, pic:"🚌", q:"Unscramble the letters: <b>SUB</b>", word:"BUS", show:[], why:"B-U-S, bus."},
+  {tag:WORDS, type:"spell", pic:"🚗🚌", q:"Spell the word: <b>vehicle</b>", word:"VEHICLE", show:[0,3,6], why:"V-E-H-I-C-L-E, vehicle."},
+  {tag:WORDS, type:"spell", pic:"🚆", q:"Spell the word: <b>train</b>", word:"TRAIN", show:[0], why:"T-R-A-I-N, train."},
+  {tag:WORDS, type:"spell", pic:"🚢", q:"Spell the word: <b>ship</b>", word:"SHIP", show:[0], why:"S-H-I-P, ship."},
+  {tag:WORDS, type:"spell", pic:"🚁", q:"Spell the word: <b>helicopter</b>", word:"HELICOPTER", show:[0,1,4,5,8,9], why:"H-E-L-I-C-O-P-T-E-R, helicopter."},
+];
+
+/* Pick a mixed (interleaved) set each time so practice stays fresh */
+const PER_TAG = {[SORT]:9, [BASICS]:5, [USES]:6, [WORDS]:4};
+let queue = [], idx = 0, firstTry = 0, total = 0, missed = [], answered = false, retrying = false, current = null;
+
+function shuffle(a){ a = a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; }
+function show(id){ ["home","learn","quiz","result"].forEach(s=>document.getElementById(s).classList.toggle("hidden", s!==id)); window.scrollTo(0,0); }
+function say(t){ try { if(!window.speechSynthesis) return; speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(t.replace(/<[^>]+>/g,"").replace(/_+/g,"blank")); u.rate = 0.85; u.lang = "en-IN"; speechSynthesis.speak(u);} catch(e){} }
+
+function startQuiz(){
+  // make sure order and pick questions (higher effort) are always included
+  let chosen = [];
+  for (const t of [SORT,BASICS,USES,WORDS]) {
+    const pool = BANK.filter(q=>q.tag===t);
+    const must = pool.filter(q=>q.type==="order"||q.type==="pick");
+    const rest = shuffle(pool.filter(q=>!must.includes(q)));
+    chosen = chosen.concat(must, rest.slice(0, Math.max(0, PER_TAG[t]-must.length)));
+  }
+  // interleave: avoid two questions of same tag in a row where possible
+  let s = shuffle(chosen), out = [];
+  while (s.length) { const k = s.findIndex(q => !out.length || q.tag !== out[out.length-1].tag); out.push(s.splice(k<0?0:k,1)[0]); }
+  queue = out; total = out.length; idx = 0; firstTry = 0; missed = []; retrying = false;
+  show("quiz"); render();
+}
+
+function render(){
+  answered = false; current = queue[idx];
+  const q = current;
+  document.getElementById("tag").textContent = retrying ? "🔁 Try again" : q.tag;
+  document.getElementById("qCount").textContent = retrying ? `Retry ${idx+1} / ${queue.length}` : `${idx+1} / ${total}`;
+  document.getElementById("bar").style.width = (retrying ? 100 : (idx/total*100)) + "%";
+  document.getElementById("fb").innerHTML = "";
+  document.getElementById("nextBtn").classList.add("hidden");
+  const area = document.getElementById("qArea");
+  let h = q.pic ? `<div class="qpic">${q.pic}</div>` : "";
+  h += `<div class="qtext">${q.q} <button class="speak" onclick="sayQ()">🔊</button></div>`;
+  if (q.type==="mcq") {
+    const order = q.opts.length===2 ? [0,1] : shuffle(q.opts.map((_,i)=>i));
+    h += `<div class="choices">` + order.map(i=>`<button class="btn choice" data-i="${i}" onclick="answerMcq(this,${i})"><span class="em">${q.opts[i][1]}</span>${q.opts[i][0]}</button>`).join("") + `</div>`;
+  } else if (q.type==="pick") {
+    h += `<div class="pickgrid">` + shuffle(q.items.map((it,i)=>i)).map(i=>`<button class="pick" data-i="${i}" onclick="this.classList.toggle('on')"><span class="em">${q.items[i][1]}</span>${q.items[i][0]}</button>`).join("") + `</div>
+         <div class="center"><button class="btn green" id="checkBtn" onclick="checkPick()">✔ Check</button></div>`;
+  } else if (q.type==="order") {
+    q._got = [];
+    h += `<div class="orderline" id="ordLine"></div><div class="choices">` + shuffle(q.items.map((_,i)=>i)).map(i=>`<button class="btn choice" onclick="tapOrder(this,${i})"><span class="em">${q.items[i][1]}</span>${q.items[i][0]}</button>`).join("") + `</div>`;
+  } else if (q.type==="spell") {
+    q._fill = {}; q._pos = nextBlank(q, -1);
+    const need = [...q.word].filter((_,i)=>!q.show.includes(i));
+    const extra = q.noExtra ? [] : shuffle("AEIOURSTLNKBDGMP".split("").filter(c=>!need.includes(c))).slice(0, Math.min(3, 8-need.length+1));
+    h += `<div class="slots" id="slots"></div><div class="tiles">` + shuffle(need.concat(extra)).map((c,i)=>`<button class="tile" onclick="tapTile(this,'${c}')">${c}</button>`).join("") + `</div>
+          <div class="center"><button class="btn grey" onclick="undoTile()">⌫ Undo</button></div>`;
+  }
+  area.innerHTML = h;
+  if (q.type==="spell") drawSlots();
+}
+function sayQ(){ const q=current; let t=q.q.replace("<br>"," ");
+  if(q.type==="mcq") t += ". " + q.opts.map(o=>o[0]).join(", or ");
+  if(q.type==="spell") t = "Spell the word " + q.word.toLowerCase();
+  say(t); }
+
+function mark(ok){
+  answered = true;
+  const q = current, fb = document.getElementById("fb");
+  if (ok) {
+    if (!retrying && !q._wrong) firstTry++;
+    fb.innerHTML = `<span class="good pop" style="display:inline-block">${shuffle(["🎉 Super!","⭐ Great job!","🌈 Yes, correct!","👏 Well done!"])[0]}</span><div class="why">${q.why}</div>`;
+  } else {
+    if (!retrying) { q._wrong = true; missed.push(q); }
+    fb.innerHTML = `<span class="oops">Oops! 💭</span><div class="why">${q.why}</div>`;
+    document.querySelector(".card").classList.add("shake"); setTimeout(()=>document.querySelector(".card").classList.remove("shake"),400);
+  }
+  say((ok?"Correct! ":"Oops! ") + q.why);
+  document.getElementById("nextBtn").classList.remove("hidden");
+}
+
+function answerMcq(btn, i){
+  if (answered) return;
+  const q = current, ok = i===q.a;
+  document.querySelectorAll(".choice").forEach(b=>{ const bi=+b.dataset.i; if(bi===q.a) b.classList.add("right"); else if(b===btn) b.classList.add("wrong"); else b.classList.add("dim"); });
+  mark(ok);
+}
+function checkPick(){
+  if (answered) return;
+  const q = current; let ok = true;
+  document.querySelectorAll(".pick").forEach(b=>{ const it=q.items[+b.dataset.i], on=b.classList.contains("on");
+    if (on && it[2]) b.classList.add("right"); else if (on && !it[2]) { b.classList.add("wrong"); ok=false; } else if (!on && it[2]) { b.classList.add("missed"); ok=false; } });
+  document.getElementById("checkBtn").classList.add("hidden");
+  mark(ok);
+}
+function tapOrder(btn, i){
+  if (answered) return;
+  const q = current;
+  q._got.push(i); btn.style.visibility = "hidden";
+  document.getElementById("ordLine").innerHTML = q._got.map((k,n)=>`<span class="ordered">${n+1}. ${q.items[k][1]} ${q.items[k][0]}</span>`).join("");
+  if (q._got.length === q.items.length) mark(q._got.every((k,n)=>k===n));
+}
+function nextBlank(q, from){ for (let i=from+1;i<q.word.length;i++) if(!q.show.includes(i) && !q._fill?.[i]) return i; return -1; }
+function drawSlots(){ const q=current;
+  document.getElementById("slots").innerHTML = [...q.word].map((c,i)=> q.show.includes(i) ? `<div class="slot fixed">${c}</div>` : `<div class="slot ${i===q._pos?'next':''}">${q._fill[i]?.c||""}</div>`).join(""); }
+function tapTile(btn, c){
+  const q = current; if (answered || q._pos<0) return;
+  q._fill[q._pos] = {c, btn}; btn.classList.add("used");
+  q._pos = nextBlank(q, -1); drawSlots();
+  if (q._pos < 0) { const ok = [...q.word].every((ch,i)=>q.show.includes(i) || q._fill[i].c===ch); mark(ok); }
+}
+function undoTile(){
+  const q = current; if (answered) return;
+  const filled = Object.keys(q._fill).map(Number); if(!filled.length) return;
+  const last = Math.max(...filled); q._fill[last].btn.classList.remove("used"); delete q._fill[last];
+  q._pos = nextBlank(q, -1); drawSlots();
+}
+
+function next(){
+  idx++;
+  if (idx < queue.length) return render();
+  if (!retrying && missed.length) {   // repeat the missed ones right away (retrieval practice)
+    retrying = true; queue = shuffle(missed); idx = 0;
+    document.getElementById("fb").innerHTML = "";
+    return render();
+  }
+  finish();
+}
+function finish(){
+  const pct = firstTry/total;
+  const st = pct>=0.9?3:pct>=0.7?2:1;
+  document.getElementById("stars").textContent = "⭐".repeat(st) + "☆".repeat(3-st);
+  document.getElementById("resTitle").textContent = st===3 ? "🏆 Transport Champion!" : st===2 ? "🌟 Very good!" : "💪 Good try!";
+  document.getElementById("score").innerHTML = `You got <b>${firstTry}</b> out of <b>${total}</b> right the first time!`;
+  document.getElementById("review").innerHTML = missed.length
+    ? `<h2 style="font-size:1.3rem">📝 Remember these:</h2>` + missed.map(q=>`<div class="review-item">${q.pic||""} ${q.why}</div>`).join("")
+    : `<p class="center" style="font-size:1.3rem">No mistakes – amazing! 🎯</p>`;
+  BANK.forEach(q=>delete q._wrong);
+  show("result"); if (st>=2) confetti();
+  say(document.getElementById("resTitle").textContent + " You got " + firstTry + " out of " + total);
+}
+function confetti(){
+  const box = document.getElementById("confetti"), items = ["🚗","✈️","🚢","🚲","⭐","🎉"];
+  for (let i=0;i<30;i++){ const s=document.createElement("span"); s.className="conf"; s.textContent=items[i%items.length];
+    s.style.left=Math.random()*100+"vw"; s.style.animationDelay=Math.random()*0.8+"s"; box.appendChild(s); setTimeout(()=>s.remove(),3200); }
+}
+</script>
+</body>
+</html>
